@@ -59,9 +59,12 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 | [Fractional knapsack](algorithms/ch15_fractional_knapsack) (§15.2) | Loading a barge with divisible cargo | [Python](algorithms/ch15_fractional_knapsack/python/fractional_knapsack.py) · [Java](algorithms/ch15_fractional_knapsack/java/FractionalKnapsack.java) | [MP4](algorithms/ch15_fractional_knapsack/video/fractional_knapsack.mp4) |
 | [Huffman codes](algorithms/ch15_huffman) (§15.3) | Compressing a payment gateway's status log | [Python](algorithms/ch15_huffman/python/huffman.py) · [Java](algorithms/ch15_huffman/java/Huffman.java) | [MP4](algorithms/ch15_huffman/video/huffman.mp4) |
 | [Offline caching (furthest in future)](algorithms/ch15_offline_caching) (§15.4) | Benchmarking a bank API's FX-rate cache | [Python](algorithms/ch15_offline_caching/python/offline_caching.py) · [Java](algorithms/ch15_offline_caching/java/OfflineCaching.java) | [MP4](algorithms/ch15_offline_caching/video/offline_caching.mp4) |
+| [Multipop stack (amortized analysis)](algorithms/ch16_multipop_stack) (§16.1–16.3) | Cancel the last k orders | [Python](algorithms/ch16_multipop_stack/python/multipop_stack.py) · [Java](algorithms/ch16_multipop_stack/java/MultipopStack.java) | [MP4](algorithms/ch16_multipop_stack/video/multipop_stack.mp4) |
 | [Binary counter (amortized INCREMENT)](algorithms/ch16_binary_counter) (§16.1–16.3) | Wear on an ATM's transaction counter | [Python](algorithms/ch16_binary_counter/python/binary_counter.py) · [Java](algorithms/ch16_binary_counter/java/BinaryCounter.java) | [MP4](algorithms/ch16_binary_counter/video/binary_counter.mp4) |
+| [Dynamic tables (doubling and halving)](algorithms/ch16_dynamic_table) (§16.4) | A transfer buffer that grows and shrinks | [Python](algorithms/ch16_dynamic_table/python/dynamic_table.py) · [Java](algorithms/ch16_dynamic_table/java/DynamicTable.java) | [MP4](algorithms/ch16_dynamic_table/video/dynamic_table.mp4) |
 | [Order-statistic tree](algorithms/ch17_order_statistic_tree) (§17.1) | A live trading-challenge leaderboard | [Python](algorithms/ch17_order_statistic_tree/python/order_statistic_tree.py) · [Java](algorithms/ch17_order_statistic_tree/java/OrderStatisticTree.java) | [MP4](algorithms/ch17_order_statistic_tree/video/order_statistic_tree.mp4) |
 | [Interval tree](algorithms/ch17_interval_tree) (§17.3) | Which meetings clash with a time slot? | [Python](algorithms/ch17_interval_tree/python/interval_tree.py) · [Java](algorithms/ch17_interval_tree/java/IntervalTree.java) | [MP4](algorithms/ch17_interval_tree/video/interval_tree.mp4) |
+| [B-tree](algorithms/ch18_b_tree) (§18.1–18.2) | A disk-based account index | [Python](algorithms/ch18_b_tree/python/b_tree.py) · [Java](algorithms/ch18_b_tree/java/BTree.java) | [MP4](algorithms/ch18_b_tree/video/b_tree.mp4) |
 | [Breadth-first search](algorithms/ch20_bfs) (§20.2) | Fewest hops across KL rail interchanges | [Python](algorithms/ch20_bfs/python/bfs.py) · [Java](algorithms/ch20_bfs/java/BreadthFirstSearch.java) | [MP4](algorithms/ch20_bfs/video/bfs.mp4) |
 | [Depth-first search](algorithms/ch20_dfs) (§20.3) | Finding circular imports between modules | [Python](algorithms/ch20_dfs/python/dfs.py) · [Java](algorithms/ch20_dfs/java/DepthFirstSearch.java) | [MP4](algorithms/ch20_dfs/video/dfs.mp4) |
 | [Topological sort](algorithms/ch20_topological_sort) (§20.4) | Ordering a bank's nightly ETL jobs | [Python](algorithms/ch20_topological_sort/python/topological_sort.py) · [Java](algorithms/ch20_topological_sort/java/TopologicalSort.java) | [MP4](algorithms/ch20_topological_sort/video/topological_sort.mp4) |
@@ -76,6 +79,7 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 | [Floyd-Warshall](algorithms/ch23_floyd_warshall) (§23.2) | Truck travel-time matrix between warehouses | [Python](algorithms/ch23_floyd_warshall/python/floyd_warshall.py) · [Java](algorithms/ch23_floyd_warshall/java/FloydWarshall.java) | [MP4](algorithms/ch23_floyd_warshall/video/floyd_warshall.mp4) |
 | [Transitive closure](algorithms/ch23_transitive_closure) (§23.2) | Who can approve whom in a finance team | [Python](algorithms/ch23_transitive_closure/python/transitive_closure.py) · [Java](algorithms/ch23_transitive_closure/java/TransitiveClosure.java) | [MP4](algorithms/ch23_transitive_closure/video/transitive_closure.mp4) |
 | [Johnson's algorithm](algorithms/ch23_johnson) (§23.3) | Freight costs with backhaul rebates | [Python](algorithms/ch23_johnson/python/johnson.py) · [Java](algorithms/ch23_johnson/java/Johnson.java) | [MP4](algorithms/ch23_johnson/video/johnson.mp4) |
+| [Hopcroft-Karp algorithm](algorithms/ch25_hopcroft_karp) (§25.1) | Placing students in project slots | [Python](algorithms/ch25_hopcroft_karp/python/hopcroft_karp.py) · [Java](algorithms/ch25_hopcroft_karp/java/HopcroftKarp.java) | [MP4](algorithms/ch25_hopcroft_karp/video/hopcroft_karp.mp4) |
 <!-- DONE END -->
 
 ## Repository layout
@@ -135,12 +139,12 @@ algorithms/chNN_<name>/
 | 36 | 15 | [Fractional knapsack](algorithms/ch15_fractional_knapsack) | greedy | Load a cargo plane with divisible goods (grain, fuel) to maximise value. | ✅ | ✅ | ✅ |
 | 37 | 15 | [Huffman codes](algorithms/ch15_huffman) | greedy; compression | Compress text or log files (used inside ZIP/DEFLATE and JPEG). | ✅ | ✅ | ✅ |
 | 38 | 15 | [Offline caching (furthest-in-future)](algorithms/ch15_offline_caching) | greedy; caching | Compute the best possible cache hit rate from a recorded access trace, as a benchmark for real cache policies. | ✅ | ✅ | ✅ |
-| 39 | 16 | Multipop stack | amortized analysis | Cancel the last k orders in a trading session; show the average cost is still O(1). | ⏳ | ⏳ | ⏳ |
+| 39 | 16 | [Multipop stack](algorithms/ch16_multipop_stack) | amortized analysis | Cancel the last k orders in a trading session; show the average cost is still O(1). | ✅ | ✅ | ✅ |
 | 40 | 16 | [Binary counter](algorithms/ch16_binary_counter) | amortized analysis | Version counters and odometers: why incrementing is O(1) on average. | ✅ | ✅ | ✅ |
-| 41 | 16 | Dynamic tables (doubling and halving) | amortized analysis; data structure | Growable arrays such as Python lists and Java ArrayList. | ⏳ | ⏳ | ⏳ |
+| 41 | 16 | [Dynamic tables (doubling and halving)](algorithms/ch16_dynamic_table) | amortized analysis; data structure | Growable arrays such as Python lists and Java ArrayList. | ✅ | ✅ | ✅ |
 | 42 | 17 | [Order-statistic tree](algorithms/ch17_order_statistic_tree) | data structure; augmented trees | Live leaderboard: a player's rank, or who is k-th, after every score update. | ✅ | ✅ | ✅ |
 | 43 | 17 | [Interval tree](algorithms/ch17_interval_tree) | data structure; augmented trees | Find meetings or hotel bookings that overlap a requested time slot. | ✅ | ✅ | ✅ |
-| 44 | 18 | B-tree | data structure; external memory | Database and file-system indexes on disk (MySQL InnoDB, NTFS, many others use B-tree variants). | ⏳ | ⏳ | ⏳ |
+| 44 | 18 | [B-tree](algorithms/ch18_b_tree) | data structure; external memory | Database and file-system indexes on disk (MySQL InnoDB, NTFS, many others use B-tree variants). | ✅ | ✅ | ✅ |
 | 45 | 19 | Disjoint-set forest (union by rank, path compression) | data structure; union-find | Merge duplicate customer records that share an email or phone number (entity resolution). | ⏳ | ⏳ | ⏳ |
 | 46 | 19 | Connected components with disjoint sets | graphs; union-find | Group accounts linked by shared devices into fraud rings. | ⏳ | ⏳ | ⏳ |
 | 47 | 20 | [Breadth-first search](algorithms/ch20_bfs) | graphs; traversal | Fewest connections between two people in a social network; fewest hops in a network. | ✅ | ✅ | ✅ |
@@ -160,7 +164,7 @@ algorithms/chNN_<name>/
 | 61 | 24 | Ford-Fulkerson method | graphs; network flow | Maximum throughput of goods through a supply network with capacity limits. | ⏳ | ⏳ | ⏳ |
 | 62 | 24 | Edmonds-Karp | graphs; network flow | Maximum data throughput between two data centres through a network of links. | ⏳ | ⏳ | ⏳ |
 | 63 | 24 | Maximum bipartite matching via flow | graphs; network flow; matching | Match delivery drivers to orders they are qualified for, as many as possible. | ⏳ | ⏳ | ⏳ |
-| 64 | 25 | Hopcroft-Karp | graphs; matching | Large-scale assignment of students to project slots they applied for. | ⏳ | ⏳ | ⏳ |
+| 64 | 25 | [Hopcroft-Karp](algorithms/ch25_hopcroft_karp) | graphs; matching | Large-scale assignment of students to project slots they applied for. | ✅ | ✅ | ✅ |
 | 65 | 25 | Gale-Shapley stable marriage | graphs; matching; stable matching | Match medical residents to hospitals (as in the US National Resident Matching Program). | ⏳ | ⏳ | ⏳ |
 | 66 | 25 | Hungarian algorithm (assignment problem) | graphs; matching; optimisation | Assign auditors to client sites to minimise total travel cost. | ⏳ | ⏳ | ⏳ |
 | 67 | 26 | Parallel Fibonacci (fork-join) | parallel | Teaching example of fork-join parallelism; the same pattern parallelises recursive pricing models. | ⏳ | ⏳ | ⏳ |

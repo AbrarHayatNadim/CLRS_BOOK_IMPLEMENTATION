@@ -1,0 +1,8 @@
+junction,name,station_cost_k
+TPL,Treatment plant outlet,15
+HOS,Hospital main,15
+MKT,Market junction,12
+PMP,Pump station,4
+SCH,School branch,13
+IND,Industrial park,14
+RSV,Service reservoir,11

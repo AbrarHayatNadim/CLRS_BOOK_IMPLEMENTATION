@@ -1,0 +1,12 @@
+{
+  "note": "Illustrative prices in RM for one GPU server; project lengths are what past analytics projects turned out to need",
+  "rent_per_day": 400,
+  "buy_price": 4000,
+  "projects": [
+    {"name": "Fraud model refresh", "days": 3},
+    {"name": "Credit-score backtest", "days": 9},
+    {"name": "AML graph analytics", "days": 10},
+    {"name": "Loan-pricing study", "days": 14},
+    {"name": "Risk data lake", "days": 40}
+  ]
+}
