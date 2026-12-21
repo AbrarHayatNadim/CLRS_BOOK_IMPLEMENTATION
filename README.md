@@ -28,6 +28,12 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 | [Priority queue (binary max-heap)](algorithms/ch06_priority_queue) (§6.5) | Emergency department triage queue | [Python](algorithms/ch06_priority_queue/python/priority_queue.py) · [Java](algorithms/ch06_priority_queue/java/PriorityQueueHeap.java) | [MP4](algorithms/ch06_priority_queue/video/priority_queue.mp4) |
 | [Quicksort](algorithms/ch07_quicksort) (§7.1) | Sort a shop page by price | [Python](algorithms/ch07_quicksort/python/quicksort.py) · [Java](algorithms/ch07_quicksort/java/Quicksort.java) | [MP4](algorithms/ch07_quicksort/video/quicksort.mp4) |
 | [Randomized quicksort](algorithms/ch07_randomized_quicksort) (§7.3) | Sorting a nearly ordered settlement log | [Python](algorithms/ch07_randomized_quicksort/python/randomized_quicksort.py) · [Java](algorithms/ch07_randomized_quicksort/java/RandomizedQuicksort.java) | [MP4](algorithms/ch07_randomized_quicksort/video/randomized_quicksort.mp4) |
+| [Counting sort](algorithms/ch08_counting_sort) (§8.2) | Ordering loan applications by risk grade | [Python](algorithms/ch08_counting_sort/python/counting_sort.py) · [Java](algorithms/ch08_counting_sort/java/CountingSort.java) | [MP4](algorithms/ch08_counting_sort/video/counting_sort.mp4) |
+| [Radix sort](algorithms/ch08_radix_sort) (§8.3) | Bundling cheques by branch code | [Python](algorithms/ch08_radix_sort/python/radix_sort.py) · [Java](algorithms/ch08_radix_sort/java/RadixSort.java) | [MP4](algorithms/ch08_radix_sort/video/radix_sort.mp4) |
+| [Bucket sort](algorithms/ch08_bucket_sort) (§8.4) | Ranking loan applicants by default risk | [Python](algorithms/ch08_bucket_sort/python/bucket_sort.py) · [Java](algorithms/ch08_bucket_sort/java/BucketSort.java) | [MP4](algorithms/ch08_bucket_sort/video/bucket_sort.mp4) |
+| [Simultaneous minimum and maximum](algorithms/ch09_min_max) (§9.1) | A stock's intraday low and high | [Python](algorithms/ch09_min_max/python/min_max.py) · [Java](algorithms/ch09_min_max/java/MinMax.java) | [MP4](algorithms/ch09_min_max/video/min_max.mp4) |
+| [Randomized select](algorithms/ch09_randomized_select) (§9.2) | Median condo asking price | [Python](algorithms/ch09_randomized_select/python/randomized_select.py) · [Java](algorithms/ch09_randomized_select/java/RandomizedSelect.java) | [MP4](algorithms/ch09_randomized_select/video/randomized_select.mp4) |
+| [Deterministic linear-time select](algorithms/ch09_select) (§9.3) | p95 API latency with a guarantee | [Python](algorithms/ch09_select/python/select_linear.py) · [Java](algorithms/ch09_select/java/Select.java) | [MP4](algorithms/ch09_select/video/select_linear.mp4) |
 <!-- DONE END -->
 
 ## Repository layout
@@ -61,12 +67,12 @@ algorithms/chNN_<name>/
 | 10 | 6 | [Priority queue (binary heap)](algorithms/ch06_priority_queue) | data structure; heap | Serve hospital emergency patients by triage priority, or schedule jobs on a server. | ✅ | ✅ | ✅ |
 | 11 | 7 | [Quicksort](algorithms/ch07_quicksort) | divide-and-conquer; sorting | Fast in-memory sorting of product prices for an online shop's 'sort by price' button. | ✅ | ✅ | ✅ |
 | 12 | 7 | [Randomized quicksort](algorithms/ch07_randomized_quicksort) | divide-and-conquer; randomized; sorting | Sort data that may arrive already ordered (e.g. timestamps) without hitting the worst case. | ✅ | ✅ | ✅ |
-| 13 | 8 | Counting sort | sorting; linear time; stable | Sort exam scores (0-100) for thousands of students in linear time. | ⏳ | ⏳ | ⏳ |
-| 14 | 8 | Radix sort | sorting; linear time | Sort millions of fixed-length IDs (phone numbers, account numbers, postcodes). | ⏳ | ⏳ | ⏳ |
-| 15 | 8 | Bucket sort | sorting; linear time | Sort uniformly spread values such as normalised risk scores in [0, 1). | ⏳ | ⏳ | ⏳ |
-| 16 | 9 | Simultaneous minimum and maximum | order statistics | Find a stock's daily low and high from tick data with about 1.5n comparisons. | ⏳ | ⏳ | ⏳ |
-| 17 | 9 | Randomized select | divide-and-conquer; randomized; order statistics | Find the median house price in a city without sorting all listings. | ⏳ | ⏳ | ⏳ |
-| 18 | 9 | Deterministic linear-time select | divide-and-conquer; order statistics | Find the 99th-percentile server response time with a worst-case linear guarantee. | ⏳ | ⏳ | ⏳ |
+| 13 | 8 | [Counting sort](algorithms/ch08_counting_sort) | sorting; linear time; stable | Sort exam scores (0-100) for thousands of students in linear time. | ✅ | ✅ | ✅ |
+| 14 | 8 | [Radix sort](algorithms/ch08_radix_sort) | sorting; linear time | Sort millions of fixed-length IDs (phone numbers, account numbers, postcodes). | ✅ | ✅ | ✅ |
+| 15 | 8 | [Bucket sort](algorithms/ch08_bucket_sort) | sorting; linear time | Sort uniformly spread values such as normalised risk scores in [0, 1). | ✅ | ✅ | ✅ |
+| 16 | 9 | [Simultaneous minimum and maximum](algorithms/ch09_min_max) | order statistics | Find a stock's daily low and high from tick data with about 1.5n comparisons. | ✅ | ✅ | ✅ |
+| 17 | 9 | [Randomized select](algorithms/ch09_randomized_select) | divide-and-conquer; randomized; order statistics | Find the median house price in a city without sorting all listings. | ✅ | ✅ | ✅ |
+| 18 | 9 | [Deterministic linear-time select](algorithms/ch09_select) | divide-and-conquer; order statistics | Find the 99th-percentile server response time with a worst-case linear guarantee. | ✅ | ✅ | ✅ |
 | 19 | 10 | Stack | data structure | Undo/redo in an editor; matching brackets in a formula parser. | ⏳ | ⏳ | ⏳ |
 | 20 | 10 | Queue | data structure | First-come-first-served customer-support tickets or print jobs. | ⏳ | ⏳ | ⏳ |
 | 21 | 10 | Linked list (doubly linked, with sentinel) | data structure | Browser back/forward history; an LRU cache's recency list. | ⏳ | ⏳ | ⏳ |

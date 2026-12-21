@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counting sort: Ordering loan applications by risk grade | Abrar Hayat Nadim</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16202e; --soft:#4a5668; --mute:#8a94a6; --line:#e3e7ee; --accent:#1f5f8b; --deep:#0f3550; --wash:#e8f1f8; --orange:#f47230; --green:#2f6b4f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b1520; font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); }
+  .stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  body.notes-on .stage { bottom: 28vh; }
+  .slide { display: none; width: min(100vw, calc((100vh - var(--nh, 0px)) * 16 / 9)); aspect-ratio: 16 / 9; background: #fff;
+           position: relative; overflow: hidden; container-type: inline-size; padding: 3.6cqw 4.6cqw 4.4cqw; }
+  body.notes-on .slide { width: min(100vw, calc(72vh * 16 / 9)); }
+  .slide.on { display: flex; flex-direction: column; }
+  /* header band */
+  .top { display: flex; align-items: center; gap: 1.2cqw; margin-bottom: 1.4cqw; }
+  .tag { font-size: 1.25cqw; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #fff; background: var(--accent);
+         padding: .45cqw 1.1cqw; border-radius: 999px; }
+  .tag.o { background: var(--orange); } .tag.g { background: var(--green); } .tag.m { background: var(--mute); }
+  .dots { margin-left: auto; display: flex; gap: .5cqw; }
+  .dots i { width: .7cqw; height: .7cqw; border-radius: 50%; background: var(--line); }
+  .dots i.on { background: var(--accent); }
+  h1 { font-size: 4.3cqw; line-height: 1.08; margin: 0; letter-spacing: -0.02em; font-weight: 800; }
+  h2 { font-size: 3.1cqw; line-height: 1.12; margin: 0 0 1.6cqw; letter-spacing: -0.015em; font-weight: 800; }
+  h2 em { font-style: normal; color: var(--orange); }
+  p, li { font-size: 1.75cqw; line-height: 1.45; color: var(--soft); margin: 0 0 .9cqw; }
+  b { color: var(--ink); }
+  .body { flex: 1; min-height: 0; display: flex; gap: 2.6cqw; }
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .w60 { flex: 1.55; } .w40 { flex: 1; }
+  figure { margin: 0; display: flex; flex-direction: column; min-height: 0; flex: 1; justify-content: center; }
+  figure img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+  figcaption { font-size: 1.2cqw; color: var(--mute); margin-top: .6cqw; border-left: .25cqw solid var(--line); padding-left: .8cqw; }
+  .foot { position: absolute; left: 4.6cqw; right: 4.6cqw; bottom: 1.6cqw; display: flex; justify-content: space-between; font-size: 1.05cqw; color: var(--mute); }
+  /* callouts */
+  .call { display: flex; gap: 1cqw; align-items: flex-start; margin-bottom: 1.3cqw; }
+  .call .n { flex: 0 0 auto; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800;
+             font-size: 1.3cqw; display: flex; align-items: center; justify-content: center; }
+  .call.o .n { background: var(--orange); }
+  .call p { margin: 0; }
+  .big { font-size: 7cqw; font-weight: 900; line-height: .95; color: var(--accent); letter-spacing: -0.03em; }
+  .big.o { color: var(--orange); }
+  .q { border-left: .45cqw solid var(--orange); background: #fff6f0; padding: 1.3cqw 1.6cqw; border-radius: 0 1cqw 1cqw 0;
+       font-size: 2.2cqw; line-height: 1.35; color: var(--ink); font-weight: 600; }
+  /* title slide */
+  .title { background: radial-gradient(circle at 85% 20%, #2a7ab3 0%, var(--accent) 35%, var(--deep) 100%); color: #fff; justify-content: center; }
+  .title h1 { color: #fff; font-size: 3.8cqw; max-width: 78%; }
+  .title .kick { font-size: 1.4cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9ccbf0; margin-bottom: 1.6cqw; }
+  .title .sub { font-size: 2.3cqw; color: #ffd9c4; font-weight: 700; margin: 2cqw 0 .6cqw; }
+  .title .who { font-size: 1.6cqw; color: #d6e6f3; margin: 0; }
+  .title .foot { color: #9ccbf0; }
+  .title .deco { position: absolute; right: 4cqw; bottom: 6cqw; display: grid; grid-template-columns: repeat(10, 1.3cqw); gap: .45cqw; opacity: .9; }
+  .title .deco i { width: 1.3cqw; height: 1.3cqw; border-radius: .25cqw; background: rgba(255,255,255,.22); }
+  .title .deco i.f { background: var(--orange); }
+  /* tables & cards */
+  table { border-collapse: collapse; width: 100%; font-size: 1.95cqw; margin-top: 1cqw; }
+  th, td { text-align: left; padding: 1.35cqw 1cqw; border-bottom: .1cqw solid var(--line); vertical-align: top; }
+  th { font-size: 1.25cqw; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+  td.old { color: var(--mute); } td.arr { color: var(--orange); font-weight: 800; width: 3cqw; text-align: center; } td.new { color: var(--ink); font-weight: 600; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8cqw; flex: 1; align-content: center; }
+  .card { border: .12cqw solid var(--line); border-radius: 1.2cqw; padding: 1.8cqw; border-top: .5cqw solid var(--mute); }
+  .card h3 { font-size: 2.2cqw; margin: 0 0 .8cqw; }
+  .card p { font-size: 1.8cqw; margin: 0; }
+  .flow { display: flex; align-items: center; gap: 1cqw; margin-top: 2.2cqw; }
+  .flow .st { flex: 1; text-align: center; border-radius: 1cqw; padding: 1.3cqw .8cqw; background: var(--wash); border: .12cqw solid var(--accent); }
+  .flow .st b { display: block; font-size: 1.8cqw; }
+  .flow .st span { font-size: 1.25cqw; color: var(--soft); }
+  .flow .st.now { background: var(--accent); } .flow .st.now b, .flow .st.now span { color: #fff; }
+  .flow .ar { color: var(--accent); font-size: 2.4cqw; font-weight: 800; }
+  .stat-row { display: flex; gap: 1.6cqw; margin-top: 1.6cqw; }
+  .stat { flex: 1; background: var(--wash); border-radius: 1cqw; padding: 1.2cqw 1.4cqw; }
+  .stat b { display: block; font-size: 3.2cqw; color: var(--accent); line-height: 1; }
+  .stat span { font-size: 1.25cqw; color: var(--soft); }
+  /* notes + controls */
+  .notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 28vh; background: #111c28; color: #dfe8f1; padding: 14px 22px;
+           overflow: auto; font-size: 17px; line-height: 1.55; border-top: 3px solid var(--orange); }
+  body.notes-on .notes { display: block; }
+  .notes .meta { color: #ffb38a; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; display: flex; gap: 16px; }
+  .ctrl { position: fixed; top: 10px; right: 12px; display: flex; gap: 6px; z-index: 5; }
+  .ctrl button { background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 6px; padding: 6px 11px; font: 600 13px Inter, sans-serif; cursor: pointer; }
+  .ctrl button:hover { background: rgba(255,255,255,.26); }
+  .bar { position: fixed; left: 0; top: 0; height: 3px; background: var(--orange); transition: width .2s; z-index: 6; }
+  @media print {
+    @page { size: 13.333in 7.5in; margin: 0; }
+    html, body { background: #fff; height: auto; }
+    .stage { position: static; display: block; }
+    .slide { display: flex !important; flex-direction: column; width: 13.333in; height: 7.5in; aspect-ratio: auto; break-after: page; }
+    .ctrl, .notes, .bar { display: none !important; }
+  }
+  pre { background: #0f1b28; color: #e6edf3; border-radius: 1cqw; padding: 1.2cqw 1.4cqw; font: 1.22cqw/1.5 "JetBrains Mono", Consolas, monospace; margin: 0; overflow: hidden; white-space: pre; }
+  pre .c { color: #7f8ea3; } pre .k { color: #ffb38a; }
+  .lang { font-size: 1.2cqw; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5cqw; }
+  .slide img { border: 1px solid #e3e7ee; border-radius: .8cqw; }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="ctrl"><button id="bn" title="Speaker notes (N)">Notes</button><button id="bt" title="Timer (T)">0:00</button><button id="bp" aria-label="Previous">&larr;</button><button id="bx" aria-label="Next">&rarr;</button></div>
+<div class="stage">
+
+<section class="slide title on" data-sec="15" data-notes="Counting sort, from section 8.2 of CLRS, applied to a real problem: Ordering loan applications by risk grade.">
+  <div class="kick">CLRS 4th ed. &middot; Section 8.2 &middot; non-comparison sorting (counting)</div>
+  <h1>Counting sort: Ordering loan applications by risk grade</h1>
+  <div class="sub">Sort small integer keys in linear time, without a single comparison</div>
+  <p class="who">Abrar Hayat Nadim &middot; Python and Java implementations with tests and an animated video</p>
+  <div class="foot"><span>github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION</span><span>abrarhayatnadim.github.io/research/clrs</span></div>
+</section>
+<section class="slide" data-sec="20" data-notes="A bank&#x27;s credit team receives loan applications graded from 0 (lowest risk) to 5. They work best grade first, and applications with the same grade must stay in arrival order for fairness. With only 6 possible keys, counting sort does this in Θ(n + k).">
+  <div class="top"><span class="tag">The problem</span><div class="dots"></div></div>
+  <h2>Ordering loan applications by risk grade</h2>
+  <div class="body"><div class="col w60"><figure><img src="img/still_1_c.png" alt="The input"><figcaption>Figure 1. Ten loan applications in arrival order, each with a risk grade from <b>0 (best) to 5</b>. The credit team must work best grade first, and equal grades in arrival order.</figcaption></figure></div>
+  <div class="col w40"><div class="cards" style="grid-template-columns:1fr;gap:1.2cqw"><div class="card" style="border-top-color:#1f5f8b"><h3>Goal</h3><p>Order 10 applications by risk grade, best first.</p></div><div class="card" style="border-top-color:#f47230"><h3>Constraint</h3><p>Stable: equal grades keep their arrival order.</p></div><div class="card" style="border-top-color:#2f6b4f"><h3>Why counting sort</h3><p>Keys are integers in 0..5, so k is tiny and the sort is linear.</p></div></div></div></div>
+  <div class="foot"><span>Data: data/loan_queue.csv (illustrative application IDs and grades)</span><span>2</span></div>
+</section>
+<section class="slide" data-sec="20" data-notes="Count: C[g] = number of applications with grade g.. Add up: Running sums: C[g] = number with grade ≤ g, the last slot grade g may use.. Place: Scan A from the back: put A[j] at B[C[key]] and decrease C[key].. Stable: Back-to-front placement keeps equal keys in their original order..">
+  <div class="top"><span class="tag">The idea</span><div class="dots"></div></div>
+  <h2>Count, add up, place from the back</h2>
+  <div class="flow" style="margin-top:.5cqw"><div class="st"><b>Count</b><span>C[g] = number of applications with grade g.</span></div><div class="ar">&rarr;</div><div class="st"><b>Add up</b><span>Running sums: C[g] = number with grade ≤ g, the last slot grade g may use.</span></div><div class="ar">&rarr;</div><div class="st"><b>Place</b><span>Scan A from the back: put A[j] at B[C[key]] and decrease C[key].</span></div><div class="ar">&rarr;</div><div class="st now"><b>Stable</b><span>Back-to-front placement keeps equal keys in their original order.</span></div></div>
+  <div class="body" style="margin-top:1.8cqw"><div class="col"><pre>C = [0] * (k + 1)
+for x in A:
+    C[key(x)] += 1              # count
+for i in range(1, k + 1):
+    C[i] += C[i - 1]            # number of keys &lt;= i
+for j in range(n - 1, -1, -1):  # back to front: stable
+    B[C[key(A[j])] - 1] = A[j]
+    C[key(A[j])] -= 1</pre></div></div>
+  <div class="foot"><span>python/counting_sort.py follows the CLRS procedure</span><span>3</span></div>
+</section>
+<section class="slide" data-sec="25" data-notes="C[5] = 10. Each C[g] now says where the &lt;i&gt;last&lt;/i&gt; grade-g application goes. Take A[5] = L06 (grade 2): put it in B[4] and decrease C[2] to 4. It lands just left of L10, which arrived later: equal grades keep their arrival order, so the sort is stable.">
+  <div class="top"><span class="tag o">Step by step</span><div class="dots"></div></div>
+  <h2>Watching it run on the real data</h2>
+  <div class="body"><div class="col"><figure><img src="img/still_2_c.png" alt="Step 2"><figcaption>Figure 2. C[5] = <b>10</b>. Each C[g] now says where the <i>last</i> grade-g application goes.</figcaption></figure></div><div class="col"><figure><img src="img/still_3_c.png" alt="Step 3"><figcaption>Figure 3. Take A[5] = L06 (grade 2): put it in B[4] and decrease C[2] to 4. It lands just left of L10, which arrived later: equal grades keep their arrival order, so the sort is <b>stable</b>.</figcaption></figure></div></div>
+  <div class="foot"><span>Full animation: video/animation.html</span><span>4</span></div>
+</section>
+<section class="slide" data-sec="20" data-notes="Grade counts [1, 3, 2, 2, 1, 1]; work order L05, L02, L04, L09, L06, L10, L01, L07, L03, L08, equal grades in arrival order.">
+  <div class="top"><span class="tag g">Analysis</span><div class="dots"></div></div>
+  <h2>Cost: Θ(n + k)</h2>
+  <div class="body"><div class="col"><table><tr><th>Measure</th><th>Value</th></tr><tr><td>All cases</td><td class='new'>Θ(n + k)</td></tr><tr><td>Extra space</td><td class='new'>Θ(n + k)</td></tr><tr><td>Comparisons</td><td class='new'>none</td></tr></table>
+  <p style="margin-top:1cqw;font-size:1.4cqw">Linear when k = O(n). Not in place. Beats the Ω(n lg n) comparison-sort bound because it never compares keys.</p></div>
+  <div class="col"><div class="q" style="font-size:1.8cqw">Grade counts [1, 3, 2, 2, 1, 1]; work order <b>L05, L02, L04, L09, L06, L10, L01, L07, L03, L08</b>, equal grades in arrival order.</div></div></div>
+  <div class="foot"><span>Result printed by both implementations</span><span>5</span></div>
+</section>
+<section class="slide" data-sec="20" data-notes="The same algorithm in Python and Java, each with its own tests.">
+  <div class="top"><span class="tag">Code</span><div class="dots"></div></div>
+  <h2>Python and Java, same algorithm, same answer</h2>
+  <div class="body"><div class="col"><div class="lang">Python</div><pre>C = [0] * (k + 1)
+for x in A:
+    C[key(x)] += 1              # count
+for i in range(1, k + 1):
+    C[i] += C[i - 1]            # number of keys &lt;= i
+for j in range(n - 1, -1, -1):  # back to front: stable
+    B[C[key(A[j])] - 1] = A[j]
+    C[key(A[j])] -= 1</pre></div>
+  <div class="col"><div class="lang">Java</div><pre>int[] c = new int[k + 1];
+for (T x : a) c[key.applyAsInt(x)]++;          // count
+for (int i = 1; i &lt;= k; i++) c[i] += c[i - 1]; // &lt;= i
+for (int j = n - 1; j &gt;= 0; j--) {             // stable
+    int kj = key.applyAsInt(a[j]);
+    b[c[kj] - 1] = a[j];
+    c[kj]--;
+}</pre></div></div>
+  <div class="foot"><span>python/ and java/ folders, with tests</span><span>6</span></div>
+</section>
+<section class="slide" data-sec="20" data-notes="Small integer keys. Linear time whenever the key range k is O(n). Stable by design. Back-to-front placement keeps ties in input order. Building block. Radix sort runs it once per digit.">
+  <div class="top"><span class="tag">Takeaways</span><div class="dots"></div></div>
+  <h2>When counting sort is the right tool</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="card" style="border-top-color:#1f5f8b"><h3>Small integer keys</h3><p>Linear time whenever the key range k is O(n).</p></div><div class="card" style="border-top-color:#f47230"><h3>Stable by design</h3><p>Back-to-front placement keeps ties in input order.</p></div><div class="card" style="border-top-color:#2f6b4f"><h3>Building block</h3><p>Radix sort runs it once per digit.</p></div></div>
+  <p><b>Used in:</b> The stable per-digit pass inside radix sort; Histograms and bucketing of small integer codes (grades, ratings, ages, status codes); Ranking candidates by integer score, e.g. exam marks out of 100.</p>
+  <div class="foot"><span>Abrar Hayat Nadim &middot; abrarnadim247@gmail.com</span><span>7</span></div>
+</section>
+</div>
+<div class="notes" id="notes"><div class="meta"><span id="nm"></span><span>Script total: about 3 minutes</span></div><div id="nt"></div></div>
+<script>
+(function () {
+  var s = Array.prototype.slice.call(document.querySelectorAll(".slide")), i = 0, t0 = null, timer = null;
+  var main = s.length;
+  s.forEach(function (el) {
+    var d = el.querySelector(".dots"); if (!d) return;
+    for (var k = 1; k < main; k++) { var dot = document.createElement("i"); if (k === s.indexOf(el)) dot.className = "on"; d.appendChild(dot); }
+  });
+  function show(n) {
+    s[i].classList.remove("on"); i = Math.max(0, Math.min(s.length - 1, n)); s[i].classList.add("on");
+    document.getElementById("bar").style.width = (100 * i / (s.length - 1)) + "%";
+    document.getElementById("nt").textContent = s[i].getAttribute("data-notes") || "";
+    document.getElementById("nm").textContent = "Slide " + (i + 1) + " of " + s.length + " \u00b7 about " + (s[i].getAttribute("data-sec") || "?") + " s";
+    try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
+  }
+  function notes() { document.body.classList.toggle("notes-on"); }
+  function tick() { var x = Math.floor((Date.now() - t0) / 1000); document.getElementById("bt").textContent = Math.floor(x / 60) + ":" + ("0" + x % 60).slice(-2); }
+  function timerToggle() { if (timer) { clearInterval(timer); timer = null; } else { t0 = Date.now(); tick(); timer = setInterval(tick, 500); } }
+  document.getElementById("bp").onclick = function () { show(i - 1); };
+  document.getElementById("bx").onclick = function () { show(i + 1); };
+  document.getElementById("bn").onclick = notes;
+  document.getElementById("bt").onclick = timerToggle;
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(i + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+    else if (e.key === "n" || e.key === "N") notes();
+    else if (e.key === "t" || e.key === "T") timerToggle();
+    else if (e.key === "Home") show(0); else if (e.key === "End") show(s.length - 1);
+  });
+  document.querySelector(".stage").addEventListener("click", function (e) { if (e.target.closest("a")) return; show(e.clientX > innerWidth / 2 ? i + 1 : i - 1); });
+  var h = parseInt((location.hash || "").slice(1), 10); show(h ? h - 1 : 0);
+})();
+</script>
+</body>
+</html>
