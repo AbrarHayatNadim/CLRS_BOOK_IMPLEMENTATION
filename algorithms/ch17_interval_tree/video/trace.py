@@ -156,7 +156,7 @@ def hook(event, info):
         x = info["x"]
         clear_ptrs()
         ptr("px", x, "clash!", style="red")
-        s.set(nid(x), style="red")
+        s.set(nid(x), style="active")
         s.count(visited=t.visited)
         s.step(f"<b>{x.int.name} {span(x.int)}</b> overlaps {span(q)}: found after {t.visited} nodes. IT must "
                f"move the window or the meeting.", dur=3.0, still=True)

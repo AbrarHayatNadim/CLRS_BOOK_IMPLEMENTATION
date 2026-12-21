@@ -1,0 +1,7 @@
+name,role,rows,cols
+A1,batch,50,10
+A2,embed,10,40
+A3,mix,40,30
+A4,reduce,30,5
+A5,expand,5,60
+A6,score,60,20
