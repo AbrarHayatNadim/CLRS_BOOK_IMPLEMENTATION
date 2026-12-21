@@ -1,0 +1,100 @@
+{
+  "id": 27,
+  "slug": "linear_probing",
+  "name": "Linear probing with deletion",
+  "chapter": 11,
+  "section": "11.5.1",
+  "paradigm": "data structure (hashing)",
+  "java_class": "LinearProbing",
+  "problem_title": "Duplicate-payment cache",
+  "hook": "The simplest probe sequence, and a deletion that leaves no tombstones",
+  "problem": "A payment gateway keeps an in-memory cache of recent <b>transaction IDs</b> so a resubmitted payment is rejected instead of charged twice. IDs expire and must be deleted, and lookups must be fast and <b>cache-friendly</b>, so the cache is an 11-slot array with <b>linear probing</b>.",
+  "problem_points": [
+    [
+      "Goal",
+      "Insert, check and expire transaction IDs with few memory accesses."
+    ],
+    [
+      "Why linear probing",
+      "Probes walk consecutive slots, which is very friendly to CPU caches."
+    ],
+    [
+      "Constraint",
+      "Deleting must not break the probe paths of other keys, and should not leave DELETED markers."
+    ]
+  ],
+  "data_note": "data/payments.csv (illustrative transaction IDs)",
+  "idea_title": "Probe the next slot; repair runs on delete",
+  "idea": [
+    [
+      "Probe",
+      "h(k, i) = (h1(k) + i) mod m: try the home slot, then the next ones."
+    ],
+    [
+      "Search",
+      "Stop at the key or at the first empty slot."
+    ],
+    [
+      "Delete",
+      "Empty the slot, then scan forward through the run."
+    ],
+    [
+      "Repair",
+      "Move key k′ back into the hole q when g(k′, q) < g(k′, q′); stop at an empty slot."
+    ]
+  ],
+  "complexity": {
+    "Unsuccessful search (expected)": "≈ (1 + 1/(1 − α)²)/2 probes",
+    "Successful search (expected)": "≈ (1 + 1/(1 − α))/2 probes",
+    "Delete": "O(length of the run)",
+    "Space": "Θ(m)",
+    "notes": "Expected bounds are Knuth's classic analysis for linear probing with a random hash function. g(k, q) = (q − h1(k)) mod m is the probe number at which k reaches slot q."
+  },
+  "uses": [
+    "Open-addressing hash maps tuned for cache locality (linear probing is the classic choice in many high-performance hash tables)",
+    "Caches and deduplication tables in networking and payment systems",
+    "Hash tables in GPU and SIMD code, where contiguous memory access matters most"
+  ],
+  "result": "6 IDs cached in 11 slots (<b>load factor 0.55</b>); 14 requests in <b>26 probes</b>. The two expiries moved <b>3 keys</b> back into holes, so 880412 is now found in 1 probe instead of 3, and expired 880190 is correctly reported as not cached.",
+  "python_snippet": "def delete_slot(self, q):              # LINEAR-PROBING-HASH-DELETE\n    while True:\n        self.T[q] = None\n        qq = q\n        while True:\n            qq = (qq + 1) % self.m\n            if self.T[qq] is None: return\n            kk = self.T[qq][0]\n            if self.g(kk, q) < self.g(kk, qq): break\n        self.T[q] = self.T[qq]           # move k' into the hole\n        q = qq",
+  "java_snippet": "public void deleteSlot(int q) {        // LINEAR-PROBING-HASH-DELETE\n    while (true) {\n        t[q] = null;\n        int qq = q; long kk;\n        do {\n            qq = (qq + 1) % m;\n            if (t[qq] == null) return;\n            kk = t[qq].key();\n        } while (!(g(kk, q) < g(kk, qq)));\n        t[q] = t[qq];                  // move k' into the hole\n        q = qq;\n    }\n}",
+  "run_python": "python linear_probing.py",
+  "run_java": "javac LinearProbing.java && java LinearProbing ../data/payments.csv",
+  "takeaway_title": "When linear probing is the right tool",
+  "takeaways": [
+    [
+      "Speed in practice",
+      "Sequential probes hit the same cache lines: often the fastest table at moderate α."
+    ],
+    [
+      "Keep α moderate",
+      "Primary clustering makes costs grow like 1/(1 − α)²; resize early."
+    ],
+    [
+      "Clean deletes",
+      "Moving keys back avoids tombstones, so search cost never degrades with churn."
+    ]
+  ],
+  "interview": [
+    [
+      "What is primary clustering?",
+      "Occupied slots form long runs; any key hashing into a run must probe to its end and then extends it, so long runs grow faster than short ones. This is why linear probing's expected cost grows like 1/(1 − α)² for unsuccessful searches."
+    ],
+    [
+      "Explain the condition g(k′, q) < g(k′, q′).",
+      "g(k, q) = (q − h1(k)) mod m is the probe number at which k reaches slot q. If the hole q comes earlier than q′ in k′'s probe order, a search for k′ would stop at the empty hole, so k′ must move into it; otherwise k′'s home lies after the hole and it must stay."
+    ],
+    [
+      "Why can the scan stop at the first empty slot?",
+      "No key beyond an empty slot can have a probe path that crosses it, because a search for such a key would already have stopped there; so keys after the empty slot never depend on the hole."
+    ],
+    [
+      "Why is this better than DELETED markers?",
+      "Tombstones are never reclaimed by searches, so after many insert/delete cycles searches get long even when few keys are live. LINEAR-PROBING-HASH-DELETE keeps the table exactly as if the deleted key had never been there in terms of reachability, so the table only contains live keys."
+    ],
+    [
+      "Why does linear probing perform well despite clustering?",
+      "Modern memory loads a whole cache line at a time, so probing adjacent slots is very cheap compared with following pointers or jumping around as in double hashing."
+    ]
+  ]
+}

@@ -1,0 +1,10 @@
+from,to,minutes
+KL,PJ,20
+PJ,SA,18
+SA,KLG,15
+KL,PTJ,35
+PJ,KL,25
+SA,PJ,22
+KLG,SA,17
+PTJ,SA,30
+PTJ,KL,38

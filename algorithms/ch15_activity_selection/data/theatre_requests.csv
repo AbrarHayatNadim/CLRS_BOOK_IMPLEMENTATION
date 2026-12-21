@@ -1,0 +1,11 @@
+id,procedure,start,finish
+R1,Hip replacement,11:30,15:00
+R2,Appendectomy,08:00,09:30
+R3,Knee scope,09:00,11:30
+R4,Cataract,09:45,10:30
+R5,Hernia repair,08:30,10:00
+R6,Gallbladder,10:00,12:30
+R7,C-section,10:45,12:00
+R8,Tonsillectomy,12:00,13:00
+R9,Carpal tunnel,13:15,14:00
+R10,Thyroidectomy,13:30,16:00

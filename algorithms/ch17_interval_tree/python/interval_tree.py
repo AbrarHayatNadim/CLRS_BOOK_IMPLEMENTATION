@@ -249,12 +249,20 @@ class IntervalTree:
             x.color = BLACK
 
     # ------------------------------------------------------------ helpers
-    def find(self, interval: Interval) -> Optional[Node]:
-        x = self.root
+    def find(self, interval: Interval, x: Optional[Node] = None) -> Optional[Node]:
+        """Exact node holding interval. Equal low endpoints can sit on either side after rotations,
+        so both subtrees are searched when the keys tie."""
+        x = self.root if x is None else x
         while x is not self.nil:
             if x.int == interval:
                 return x
-            x = x.left if interval.low < x.key else x.right
+            if interval.low == x.key:
+                hit = self.find(interval, x.left) if x.left is not self.nil else None
+                if hit:
+                    return hit
+                x = x.right
+            else:
+                x = x.left if interval.low < x.key else x.right
         return None
 
     def inorder(self) -> List[Node]:

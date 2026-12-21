@@ -10,7 +10,7 @@ from viz import Scene, row_x  # noqa: E402
 from linear_probing import LinearProbingTable, Stats, load, run  # noqa: E402
 
 ops = load(HERE.parent / "data" / "payments.csv")
-M, W, H, Y, HOVER = 11, 96, 64, 370, 250
+M, W, H, Y, HOVER = 11, 96, 58, 370, 250
 s = Scene("Linear probing with deletion")
 st = Stats()
 table = LinearProbingTable(M, stats=st)
@@ -131,13 +131,13 @@ def hook(event, k, i, q, info):
         s.pointer("pq2", f"K{kk}", "q′", side="top")
         revive("pq2")
         s.label("gl", 640, 205, f"key {kk}, home {table.h1(kk)}:   g(k′, q) = ({hole} − {table.h1(kk)}) mod 11 = {g1}"
-                f"   vs   g(k′, q′) = ({qq} − {table.h1(kk)}) mod 11 = {g2}", size=16, weight=700,
+                f"   ·   g(k′, q′) = ({qq} − {table.h1(kk)}) mod 11 = {g2}", size=16, weight=700,
                 style="active", anchor="middle")
         revive("gl")
         if not move:
             counters()
-            s.step(f"{kk} lives at its home slot or after the hole's position in its probe order "
-                   f"(g = {g1} is not < {g2}): moving it to slot {hole} would put it <b>before its home</b>. It stays.",
+            s.step(f"{kk}'s home slot {table.h1(kk)} comes after the hole, so a search for it never visits slot {hole} "
+                   f"(g = {g1} is not < {g2}). Moving it would hide it <b>before its home</b>: it stays.",
                    phase=phase, title=title(), dur=3.2, still=(kk == 880336))
             s.set(f"K{kk}", style="default")
     elif event == "move":
