@@ -1,5 +1,5 @@
 id,chapter,chapter_title,algorithm,procedures,tags,real_world_problem,python,java,video,folder
-1,2,Getting Started,Insertion sort,INSERTION-SORT,incremental; sorting,"Keep a small, nearly sorted list in order as items arrive, e.g. re-ranking a trader's watch list after each price tick.",planned,planned,planned,
+1,2,Getting Started,Insertion sort,INSERTION-SORT,incremental; sorting,"Keep a small, nearly sorted list in order as items arrive, e.g. re-ranking a trader's watch list after each price tick.",done,done,done,algorithms/ch02_insertion_sort
 2,2,Getting Started,Merge sort,"MERGE-SORT, MERGE",divide-and-conquer; sorting; stable,"Put a day's bank transactions from several branches into time order for reconciliation, keeping ties in arrival order.",done,done,done,algorithms/ch02_merge_sort
 3,4,Divide-and-Conquer,Standard matrix multiplication,MATRIX-MULTIPLY,brute force; matrices,Compute a portfolio's exposures: holdings matrix times risk-factor loadings.,planned,planned,planned,
 4,4,Divide-and-Conquer,Recursive matrix multiplication,MATRIX-MULTIPLY-RECURSIVE,divide-and-conquer; matrices,"Multiply large blocked matrices in cache-friendly pieces, e.g. image filters on big satellite tiles.",planned,planned,planned,

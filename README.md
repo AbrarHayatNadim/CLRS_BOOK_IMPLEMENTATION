@@ -19,9 +19,12 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 
 ## Done so far
 
+<!-- DONE START -->
 | Algorithm | Real-world problem | Code | Video |
 |---|---|---|---|
-| [Merge sort](algorithms/ch02_merge_sort) (Ch. 2.3, divide and conquer) | Put a day's bank transactions from three branches into time order for reconciliation; ties stay in arrival order | [Python](algorithms/ch02_merge_sort/python/merge_sort.py) · [Java](algorithms/ch02_merge_sort/java/MergeSort.java) | [MP4](algorithms/ch02_merge_sort/video/merge_sort_bank_transactions.mp4) |
+| [Merge sort](algorithms/ch02_merge_sort) (§2.3) | Put a day's bank transactions from three branches into time order | [Python](algorithms/ch02_merge_sort/python/merge_sort.py) · [Java](algorithms/ch02_merge_sort/java/MergeSort.java) | [MP4](algorithms/ch02_merge_sort/video/merge_sort_bank_transactions.mp4) |
+| [Insertion sort](algorithms/ch02_insertion_sort) (§2.1) | Ranking a trader's watch list | [Python](algorithms/ch02_insertion_sort/python/insertion_sort.py) · [Java](algorithms/ch02_insertion_sort/java/InsertionSort.java) | [MP4](algorithms/ch02_insertion_sort/video/insertion_sort.mp4) |
+<!-- DONE END -->
 
 ## Repository layout
 
@@ -42,7 +45,7 @@ algorithms/chNN_<name>/
 <!-- CATALOG START -->
 | # | Ch. | Algorithm | Tags | Real-world problem | Python | Java | Video |
 |---|---|---|---|---|---|---|---|
-| 1 | 2 | Insertion sort | incremental; sorting | Keep a small, nearly sorted list in order as items arrive, e.g. re-ranking a trader's watch list after each price tick. | ⏳ | ⏳ | ⏳ |
+| 1 | 2 | [Insertion sort](algorithms/ch02_insertion_sort) | incremental; sorting | Keep a small, nearly sorted list in order as items arrive, e.g. re-ranking a trader's watch list after each price tick. | ✅ | ✅ | ✅ |
 | 2 | 2 | [Merge sort](algorithms/ch02_merge_sort) | divide-and-conquer; sorting; stable | Put a day's bank transactions from several branches into time order for reconciliation, keeping ties in arrival order. | ✅ | ✅ | ✅ |
 | 3 | 4 | Standard matrix multiplication | brute force; matrices | Compute a portfolio's exposures: holdings matrix times risk-factor loadings. | ⏳ | ⏳ | ⏳ |
 | 4 | 4 | Recursive matrix multiplication | divide-and-conquer; matrices | Multiply large blocked matrices in cache-friendly pieces, e.g. image filters on big satellite tiles. | ⏳ | ⏳ | ⏳ |

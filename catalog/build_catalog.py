@@ -213,6 +213,11 @@ A = [
 
 def main():
     root = Path(__file__).resolve().parents[1]
+    import json
+    for mp in sorted((root / "algorithms").glob("*/meta.json")):
+        m = json.loads(mp.read_text())
+        if (mp.parent / "video" / f"{m['slug']}.mp4").exists():
+            DONE[A[m["id"] - 1][2]] = f"algorithms/{mp.parent.name}"
     rows = []
     for n, (ch, ctitle, name, procs, tags, problem) in enumerate(A, 1):
         rows.append({"id": n, "chapter": ch, "chapter_title": ctitle, "algorithm": name, "procedures": procs,
@@ -230,10 +235,26 @@ def main():
         lines.append(f"| {r['id']} | {r['chapter']} | {name} | {r['tags']} | {r['real_world_problem']} | "
                      f"{mark(r['python'])} | {mark(r['java'])} | {mark(r['video'])} |")
     table = "\n".join(lines)
+    done_rows = ["| Algorithm | Real-world problem | Code | Video |", "|---|---|---|---|",
+                 "| [Merge sort](algorithms/ch02_merge_sort) (§2.3) | Put a day's bank transactions from three branches into time order | "
+                 "[Python](algorithms/ch02_merge_sort/python/merge_sort.py) · [Java](algorithms/ch02_merge_sort/java/MergeSort.java) | "
+                 "[MP4](algorithms/ch02_merge_sort/video/merge_sort_bank_transactions.mp4) |"]
+    metas = []
+    for mp in sorted((root / "algorithms").glob("*/meta.json")):
+        m = json.loads(mp.read_text())
+        if (mp.parent / "video" / f"{m['slug']}.mp4").exists():
+            metas.append((m["id"], mp.parent.name, m))
+    for _, fold, m in sorted(metas):
+        py = next((mp.parent / "python").glob(f"{m['slug']}.py"), None) if False else None
+        done_rows.append(f"| [{m['name']}](algorithms/{fold}) (§{m['section']}) | {m['problem_title']} | "
+                         f"[Python](algorithms/{fold}/python/{m['slug']}.py) · [Java](algorithms/{fold}/java/{m['java_class']}.java) | "
+                         f"[MP4](algorithms/{fold}/video/{m['slug']}.mp4) |")
     readme = root / "README.md"
     text = readme.read_text()
     start, end = "<!-- CATALOG START -->", "<!-- CATALOG END -->"
     text = text[:text.index(start) + len(start)] + "\n" + table + "\n" + text[text.index(end):]
+    ds, de = "<!-- DONE START -->", "<!-- DONE END -->"
+    text = text[:text.index(ds) + len(ds)] + "\n" + "\n".join(done_rows) + "\n" + text[text.index(de):]
     readme.write_text(text)
     chapters = sorted({r["chapter"] for r in rows})
     print(f"{len(rows)} algorithms across {len(chapters)} chapters; done: {sum(r['python'] == 'done' for r in rows)}")
