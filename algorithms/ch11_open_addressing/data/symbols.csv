@@ -1,0 +1,15 @@
+op,name,line
+insert,rate,1
+insert,hours,2
+insert,gross,3
+insert,epf,4
+insert,socso,5
+insert,eis,6
+insert,tax,7
+insert,net,8
+insert,bonus,9
+search,net,
+search,pcb,
+delete,hours,
+search,net,
+insert,allow,12

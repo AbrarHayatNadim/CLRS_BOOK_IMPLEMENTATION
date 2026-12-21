@@ -1,0 +1,11 @@
+action,price_sen,lots
+add,966,120
+add,960,300
+add,968,80
+add,959,450
+add,961,200
+add,954,600
+add,963,150
+add,956,250
+clear,966,0
+clear,960,0

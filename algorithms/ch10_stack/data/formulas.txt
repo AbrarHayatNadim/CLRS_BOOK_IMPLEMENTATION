@@ -1,0 +1,6 @@
+=PMT(r/12,(n*12),-(P-D))
+=ROUND(SUM(B2:B9)*(1+C1),2)
+=SUMPRODUCT(B2:B5,{1;2;3;4})
+=IF(A1>0,(B1*C1},0)
+=ROUND(SUM(A1:A9),2))
+=AVERAGE((B2+B3)

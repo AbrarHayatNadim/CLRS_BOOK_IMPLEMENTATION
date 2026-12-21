@@ -1,0 +1,15 @@
+op,email,customer_id
+add,aina@mail.my,C1001
+add,farid@mail.my,C1002
+add,mei@mail.my,C1003
+add,ravi@mail.my,C1004
+add,siti@mail.my,C1005
+add,kumar@mail.my,C1006
+add,hafiz@mail.my,C1007
+add,ling@mail.my,C1008
+add,nurul@mail.my,C1009
+add,zul@mail.my,C1010
+find,farid@mail.my,
+find,priya@mail.my,
+delete,siti@mail.my,
+delete,tan@mail.my,

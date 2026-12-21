@@ -1,0 +1,13 @@
+id,title,manager
+CEO,Chief Executive,
+CFO,Finance,CEO
+FC,Fin. Controller,CFO
+AP,Payables,FC
+TRS,Treasury,CFO
+CTO,Technology,CEO
+ENG,Engineering,CTO
+BE,Backend,ENG
+FE,Frontend,ENG
+DATA,Data & AI,CTO
+COO,Operations,CEO
+OPS,Service Ops,COO

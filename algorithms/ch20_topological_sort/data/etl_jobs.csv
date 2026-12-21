@@ -1,0 +1,12 @@
+before,after
+core_ext,clean_txn
+card_ext,clean_txn
+clean_txn,gl_post
+clean_txn,risk
+clean_txn,aml
+fx_rates,gl_post
+fx_rates,risk
+gl_post,mis_rpt
+risk,mis_rpt
+mis_rpt,dashboard
+aml,dashboard

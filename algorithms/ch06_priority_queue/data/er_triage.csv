@@ -1,0 +1,13 @@
+op,patient,priority,complaint
+INSERT,P1,40,sprained ankle
+INSERT,P2,75,chest pain
+INSERT,P3,20,minor cut
+INSERT,P4,60,child fever
+INSERT,P5,90,heavy bleeding
+EXTRACT,,,
+INSERT,P6,55,asthma
+INCREASE,P3,85,anaphylaxis
+EXTRACT,,,
+EXTRACT,,,
+INSERT,P7,35,back pain
+EXTRACT,,,

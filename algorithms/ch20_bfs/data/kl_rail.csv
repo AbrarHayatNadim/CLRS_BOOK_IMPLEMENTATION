@@ -1,0 +1,12 @@
+from,to,line
+SEN,PSN,Kelana Jaya
+SEN,HT,Monorail
+PSN,MJ,Kelana Jaya
+PSN,BB,Kajang
+MJ,TTW,Ampang
+MJ,KLCC,Kelana Jaya
+MJ,HT,Ampang
+HT,BB,Monorail
+HT,CSL,Ampang
+BB,TRX,Kajang
+TRX,CSL,Putrajaya

@@ -24,6 +24,10 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 |---|---|---|---|
 | [Merge sort](algorithms/ch02_merge_sort) (§2.3) | Put a day's bank transactions from three branches into time order | [Python](algorithms/ch02_merge_sort/python/merge_sort.py) · [Java](algorithms/ch02_merge_sort/java/MergeSort.java) | [MP4](algorithms/ch02_merge_sort/video/merge_sort_bank_transactions.mp4) |
 | [Insertion sort](algorithms/ch02_insertion_sort) (§2.1) | Ranking a trader's watch list | [Python](algorithms/ch02_insertion_sort/python/insertion_sort.py) · [Java](algorithms/ch02_insertion_sort/java/InsertionSort.java) | [MP4](algorithms/ch02_insertion_sort/video/insertion_sort.mp4) |
+| [Heapsort](algorithms/ch06_heapsort) (§6.4) | Sorting a vaccine fridge's temperature log in place | [Python](algorithms/ch06_heapsort/python/heapsort.py) · [Java](algorithms/ch06_heapsort/java/Heapsort.java) | [MP4](algorithms/ch06_heapsort/video/heapsort.mp4) |
+| [Priority queue (binary max-heap)](algorithms/ch06_priority_queue) (§6.5) | Emergency department triage queue | [Python](algorithms/ch06_priority_queue/python/priority_queue.py) · [Java](algorithms/ch06_priority_queue/java/PriorityQueueHeap.java) | [MP4](algorithms/ch06_priority_queue/video/priority_queue.mp4) |
+| [Quicksort](algorithms/ch07_quicksort) (§7.1) | Sort a shop page by price | [Python](algorithms/ch07_quicksort/python/quicksort.py) · [Java](algorithms/ch07_quicksort/java/Quicksort.java) | [MP4](algorithms/ch07_quicksort/video/quicksort.mp4) |
+| [Randomized quicksort](algorithms/ch07_randomized_quicksort) (§7.3) | Sorting a nearly ordered settlement log | [Python](algorithms/ch07_randomized_quicksort/python/randomized_quicksort.py) · [Java](algorithms/ch07_randomized_quicksort/java/RandomizedQuicksort.java) | [MP4](algorithms/ch07_randomized_quicksort/video/randomized_quicksort.mp4) |
 <!-- DONE END -->
 
 ## Repository layout
@@ -53,10 +57,10 @@ algorithms/chNN_<name>/
 | 6 | 5 | Hiring problem (randomized) | randomized; probabilistic analysis | Estimate how many times a recruiter will replace a contractor when candidates arrive in random order. | ⏳ | ⏳ | ⏳ |
 | 7 | 5 | Random permutation (Fisher-Yates) | randomized | Shuffle survey questions or A/B test assignments fairly, or shuffle a playlist. | ⏳ | ⏳ | ⏳ |
 | 8 | 5 | Online hiring (secretary problem) | online; randomized | Decide when to accept a rental-flat offer when offers come one at a time and refusals are final. | ⏳ | ⏳ | ⏳ |
-| 9 | 6 | Heapsort | sorting; heap | Sort sensor readings in place on a memory-limited embedded device with a guaranteed O(n lg n). | ⏳ | ⏳ | ⏳ |
-| 10 | 6 | Priority queue (binary heap) | data structure; heap | Serve hospital emergency patients by triage priority, or schedule jobs on a server. | ⏳ | ⏳ | ⏳ |
-| 11 | 7 | Quicksort | divide-and-conquer; sorting | Fast in-memory sorting of product prices for an online shop's 'sort by price' button. | ⏳ | ⏳ | ⏳ |
-| 12 | 7 | Randomized quicksort | divide-and-conquer; randomized; sorting | Sort data that may arrive already ordered (e.g. timestamps) without hitting the worst case. | ⏳ | ⏳ | ⏳ |
+| 9 | 6 | [Heapsort](algorithms/ch06_heapsort) | sorting; heap | Sort sensor readings in place on a memory-limited embedded device with a guaranteed O(n lg n). | ✅ | ✅ | ✅ |
+| 10 | 6 | [Priority queue (binary heap)](algorithms/ch06_priority_queue) | data structure; heap | Serve hospital emergency patients by triage priority, or schedule jobs on a server. | ✅ | ✅ | ✅ |
+| 11 | 7 | [Quicksort](algorithms/ch07_quicksort) | divide-and-conquer; sorting | Fast in-memory sorting of product prices for an online shop's 'sort by price' button. | ✅ | ✅ | ✅ |
+| 12 | 7 | [Randomized quicksort](algorithms/ch07_randomized_quicksort) | divide-and-conquer; randomized; sorting | Sort data that may arrive already ordered (e.g. timestamps) without hitting the worst case. | ✅ | ✅ | ✅ |
 | 13 | 8 | Counting sort | sorting; linear time; stable | Sort exam scores (0-100) for thousands of students in linear time. | ⏳ | ⏳ | ⏳ |
 | 14 | 8 | Radix sort | sorting; linear time | Sort millions of fixed-length IDs (phone numbers, account numbers, postcodes). | ⏳ | ⏳ | ⏳ |
 | 15 | 8 | Bucket sort | sorting; linear time | Sort uniformly spread values such as normalised risk scores in [0, 1). | ⏳ | ⏳ | ⏳ |

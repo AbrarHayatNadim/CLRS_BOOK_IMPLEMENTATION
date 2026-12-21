@@ -1,0 +1,15 @@
+op,txn_id,status
+insert,880102,PAID
+insert,880190,PAID
+insert,880257,PENDING
+insert,880336,PAID
+insert,880412,PAID
+insert,880494,PENDING
+insert,880571,PAID
+insert,880649,PAID
+delete,880190,
+delete,880571,
+search,880412,
+search,880190,
+search,880649,
+delete,880723,

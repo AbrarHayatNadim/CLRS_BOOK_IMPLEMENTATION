@@ -1,0 +1,17 @@
+time,op,ticket
+09:00,arrive,T101
+09:01,arrive,T102
+09:03,arrive,T103
+09:04,serve,
+09:06,arrive,T104
+09:07,arrive,T105
+09:08,arrive,T106
+09:09,arrive,T107
+09:10,serve,
+09:11,arrive,T108
+09:13,serve,
+09:15,serve,
+09:18,serve,
+09:20,serve,
+09:22,serve,
+09:25,serve,

@@ -1,0 +1,12 @@
+op,seat,ref
+book,7,BK101
+book,3,BK102
+book,12,BK103
+book,1,BK104
+find,3,
+book,7,BK105
+cancel,3,
+book,3,BK106
+find,5,
+book,8,BK107
+cancel,10,
