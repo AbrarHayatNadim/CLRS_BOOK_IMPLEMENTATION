@@ -59,9 +59,9 @@ id,chapter,chapter_title,algorithm,procedures,tags,real_world_problem,python,jav
 58,23,All-Pairs Shortest Paths,Floyd-Warshall,FLOYD-WARSHALL,graphs; DP,Distance matrix between all warehouses for logistics planning.,done,done,done,algorithms/ch23_floyd_warshall
 59,23,All-Pairs Shortest Paths,Transitive closure,TRANSITIVE-CLOSURE,graphs; DP,"Who can, directly or indirectly, approve whom in an access-control hierarchy.",done,done,done,algorithms/ch23_transitive_closure
 60,23,All-Pairs Shortest Paths,Johnson's algorithm,JOHNSON,graphs; shortest paths,"All-pairs routing costs on large sparse networks with some negative costs (rebates, credits).",done,done,done,algorithms/ch23_johnson
-61,24,Maximum Flow,Ford-Fulkerson method,FORD-FULKERSON,graphs; network flow,Maximum throughput of goods through a supply network with capacity limits.,planned,planned,planned,
-62,24,Maximum Flow,Edmonds-Karp,FORD-FULKERSON with BFS augmenting paths,graphs; network flow,Maximum data throughput between two data centres through a network of links.,planned,planned,planned,
-63,24,Maximum Flow,Maximum bipartite matching via flow,flow network construction,graphs; network flow; matching,"Match delivery drivers to orders they are qualified for, as many as possible.",planned,planned,planned,
+61,24,Maximum Flow,Ford-Fulkerson method,FORD-FULKERSON,graphs; network flow,Maximum throughput of goods through a supply network with capacity limits.,done,done,done,algorithms/ch24_ford_fulkerson
+62,24,Maximum Flow,Edmonds-Karp,FORD-FULKERSON with BFS augmenting paths,graphs; network flow,Maximum data throughput between two data centres through a network of links.,done,done,done,algorithms/ch24_edmonds_karp
+63,24,Maximum Flow,Maximum bipartite matching via flow,flow network construction,graphs; network flow; matching,"Match delivery drivers to orders they are qualified for, as many as possible.",done,done,done,algorithms/ch24_bipartite_matching_flow
 64,25,Matchings in Bipartite Graphs,Hopcroft-Karp,HOPCROFT-KARP,graphs; matching,Large-scale assignment of students to project slots they applied for.,done,done,done,algorithms/ch25_hopcroft_karp
 65,25,Matchings in Bipartite Graphs,Gale-Shapley stable marriage,GALE-SHAPLEY,graphs; matching; stable matching,Match medical residents to hospitals (as in the US National Resident Matching Program).,planned,planned,planned,
 66,25,Matchings in Bipartite Graphs,Hungarian algorithm (assignment problem),HUNGARIAN,graphs; matching; optimisation,Assign auditors to client sites to minimise total travel cost.,planned,planned,planned,

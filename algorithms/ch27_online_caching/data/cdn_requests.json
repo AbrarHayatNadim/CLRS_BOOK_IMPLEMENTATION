@@ -1,0 +1,24 @@
+{
+  "note": "Illustrative request trace for pages of a bank's mobile web app at one CDN edge node; cache holds 3 pages",
+  "cache_size": 3,
+  "seed": 2021,
+  "trials": 1000,
+  "requests": [
+    "home",
+    "rates",
+    "promo",
+    "login",
+    "home",
+    "rates",
+    "promo",
+    "login",
+    "home",
+    "rates",
+    "promo",
+    "login",
+    "faq",
+    "home",
+    "rates",
+    "promo"
+  ]
+}

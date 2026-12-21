@@ -79,6 +79,9 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 | [Floyd-Warshall](algorithms/ch23_floyd_warshall) (§23.2) | Truck travel-time matrix between warehouses | [Python](algorithms/ch23_floyd_warshall/python/floyd_warshall.py) · [Java](algorithms/ch23_floyd_warshall/java/FloydWarshall.java) | [MP4](algorithms/ch23_floyd_warshall/video/floyd_warshall.mp4) |
 | [Transitive closure](algorithms/ch23_transitive_closure) (§23.2) | Who can approve whom in a finance team | [Python](algorithms/ch23_transitive_closure/python/transitive_closure.py) · [Java](algorithms/ch23_transitive_closure/java/TransitiveClosure.java) | [MP4](algorithms/ch23_transitive_closure/video/transitive_closure.mp4) |
 | [Johnson's algorithm](algorithms/ch23_johnson) (§23.3) | Freight costs with backhaul rebates | [Python](algorithms/ch23_johnson/python/johnson.py) · [Java](algorithms/ch23_johnson/java/Johnson.java) | [MP4](algorithms/ch23_johnson/video/johnson.mp4) |
+| [Ford-Fulkerson method](algorithms/ch24_ford_fulkerson) (§24.2) | Maximum daily throughput of a supply network | [Python](algorithms/ch24_ford_fulkerson/python/ford_fulkerson.py) · [Java](algorithms/ch24_ford_fulkerson/java/FordFulkerson.java) | [MP4](algorithms/ch24_ford_fulkerson/video/ford_fulkerson.mp4) |
+| [Edmonds-Karp algorithm](algorithms/ch24_edmonds_karp) (§24.2) | Maximum replication throughput between data centres | [Python](algorithms/ch24_edmonds_karp/python/edmonds_karp.py) · [Java](algorithms/ch24_edmonds_karp/java/EdmondsKarp.java) | [MP4](algorithms/ch24_edmonds_karp/video/edmonds_karp.mp4) |
+| [Maximum bipartite matching via flow](algorithms/ch24_bipartite_matching_flow) (§24.3) | Assigning delivery drivers to orders | [Python](algorithms/ch24_bipartite_matching_flow/python/bipartite_matching_flow.py) · [Java](algorithms/ch24_bipartite_matching_flow/java/BipartiteMatchingFlow.java) | [MP4](algorithms/ch24_bipartite_matching_flow/video/bipartite_matching_flow.mp4) |
 | [Hopcroft-Karp algorithm](algorithms/ch25_hopcroft_karp) (§25.1) | Placing students in project slots | [Python](algorithms/ch25_hopcroft_karp/python/hopcroft_karp.py) · [Java](algorithms/ch25_hopcroft_karp/java/HopcroftKarp.java) | [MP4](algorithms/ch25_hopcroft_karp/video/hopcroft_karp.mp4) |
 <!-- DONE END -->
 
@@ -161,9 +164,9 @@ algorithms/chNN_<name>/
 | 58 | 23 | [Floyd-Warshall](algorithms/ch23_floyd_warshall) | graphs; DP | Distance matrix between all warehouses for logistics planning. | ✅ | ✅ | ✅ |
 | 59 | 23 | [Transitive closure](algorithms/ch23_transitive_closure) | graphs; DP | Who can, directly or indirectly, approve whom in an access-control hierarchy. | ✅ | ✅ | ✅ |
 | 60 | 23 | [Johnson's algorithm](algorithms/ch23_johnson) | graphs; shortest paths | All-pairs routing costs on large sparse networks with some negative costs (rebates, credits). | ✅ | ✅ | ✅ |
-| 61 | 24 | Ford-Fulkerson method | graphs; network flow | Maximum throughput of goods through a supply network with capacity limits. | ⏳ | ⏳ | ⏳ |
-| 62 | 24 | Edmonds-Karp | graphs; network flow | Maximum data throughput between two data centres through a network of links. | ⏳ | ⏳ | ⏳ |
-| 63 | 24 | Maximum bipartite matching via flow | graphs; network flow; matching | Match delivery drivers to orders they are qualified for, as many as possible. | ⏳ | ⏳ | ⏳ |
+| 61 | 24 | [Ford-Fulkerson method](algorithms/ch24_ford_fulkerson) | graphs; network flow | Maximum throughput of goods through a supply network with capacity limits. | ✅ | ✅ | ✅ |
+| 62 | 24 | [Edmonds-Karp](algorithms/ch24_edmonds_karp) | graphs; network flow | Maximum data throughput between two data centres through a network of links. | ✅ | ✅ | ✅ |
+| 63 | 24 | [Maximum bipartite matching via flow](algorithms/ch24_bipartite_matching_flow) | graphs; network flow; matching | Match delivery drivers to orders they are qualified for, as many as possible. | ✅ | ✅ | ✅ |
 | 64 | 25 | [Hopcroft-Karp](algorithms/ch25_hopcroft_karp) | graphs; matching | Large-scale assignment of students to project slots they applied for. | ✅ | ✅ | ✅ |
 | 65 | 25 | Gale-Shapley stable marriage | graphs; matching; stable matching | Match medical residents to hospitals (as in the US National Resident Matching Program). | ⏳ | ⏳ | ⏳ |
 | 66 | 25 | Hungarian algorithm (assignment problem) | graphs; matching; optimisation | Assign auditors to client sites to minimise total travel cost. | ⏳ | ⏳ | ⏳ |

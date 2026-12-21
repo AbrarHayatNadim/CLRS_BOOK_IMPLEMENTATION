@@ -1,0 +1,24 @@
+{
+  "note": "Illustrative: a banking app's saved-payee list and one month of transfers (payee roles, no real people)",
+  "initial_list": [
+    "Landlord",
+    "TNB",
+    "Unifi",
+    "Car loan",
+    "Family"
+  ],
+  "requests": [
+    "Family",
+    "Family",
+    "TNB",
+    "TNB",
+    "Family",
+    "Family",
+    "Family",
+    "Car loan",
+    "Car loan",
+    "Car loan",
+    "Family",
+    "Family"
+  ]
+}
