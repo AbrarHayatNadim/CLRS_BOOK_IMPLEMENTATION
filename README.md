@@ -46,6 +46,12 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 | [Inorder tree walk](algorithms/ch12_inorder_walk) (§12.1) | End-of-day account report in account order | [Python](algorithms/ch12_inorder_walk/python/inorder_walk.py) · [Java](algorithms/ch12_inorder_walk/java/InorderTreeWalk.java) | [MP4](algorithms/ch12_inorder_walk/video/inorder_walk.mp4) |
 | [Red-black tree](algorithms/ch13_red_black_tree) (§13.1–13.4) | Order book price levels that stay balanced | [Python](algorithms/ch13_red_black_tree/python/red_black_tree.py) · [Java](algorithms/ch13_red_black_tree/java/RedBlackTree.java) | [MP4](algorithms/ch13_red_black_tree/video/red_black_tree.mp4) |
 | [Order-statistic tree](algorithms/ch17_order_statistic_tree) (§17.1) | A live trading-challenge leaderboard | [Python](algorithms/ch17_order_statistic_tree/python/order_statistic_tree.py) · [Java](algorithms/ch17_order_statistic_tree/java/OrderStatisticTree.java) | [MP4](algorithms/ch17_order_statistic_tree/video/order_statistic_tree.mp4) |
+| [Breadth-first search](algorithms/ch20_bfs) (§20.2) | Fewest hops across KL rail interchanges | [Python](algorithms/ch20_bfs/python/bfs.py) · [Java](algorithms/ch20_bfs/java/BreadthFirstSearch.java) | [MP4](algorithms/ch20_bfs/video/bfs.mp4) |
+| [Depth-first search](algorithms/ch20_dfs) (§20.3) | Finding circular imports between modules | [Python](algorithms/ch20_dfs/python/dfs.py) · [Java](algorithms/ch20_dfs/java/DepthFirstSearch.java) | [MP4](algorithms/ch20_dfs/video/dfs.mp4) |
+| [Topological sort](algorithms/ch20_topological_sort) (§20.4) | Ordering a bank's nightly ETL jobs | [Python](algorithms/ch20_topological_sort/python/topological_sort.py) · [Java](algorithms/ch20_topological_sort/java/TopologicalSort.java) | [MP4](algorithms/ch20_topological_sort/video/topological_sort.mp4) |
+| [Strongly connected components](algorithms/ch20_scc) (§20.5) | Spotting circular payments between accounts | [Python](algorithms/ch20_scc/python/scc.py) · [Java](algorithms/ch20_scc/java/StronglyConnectedComponents.java) | [MP4](algorithms/ch20_scc/video/scc.mp4) |
+| [Kruskal's algorithm](algorithms/ch21_kruskal) (§21.2) | Laying fibre between district towns at least cost | [Python](algorithms/ch21_kruskal/python/kruskal.py) · [Java](algorithms/ch21_kruskal/java/Kruskal.java) | [MP4](algorithms/ch21_kruskal/video/kruskal.mp4) |
+| [Prim's algorithm](algorithms/ch21_prim) (§21.2) | Planning power lines from a substation | [Python](algorithms/ch21_prim/python/prim.py) · [Java](algorithms/ch21_prim/java/Prim.java) | [MP4](algorithms/ch21_prim/video/prim.mp4) |
 <!-- DONE END -->
 
 ## Repository layout
@@ -113,12 +119,12 @@ algorithms/chNN_<name>/
 | 44 | 18 | B-tree | data structure; external memory | Database and file-system indexes on disk (MySQL InnoDB, NTFS, many others use B-tree variants). | ⏳ | ⏳ | ⏳ |
 | 45 | 19 | Disjoint-set forest (union by rank, path compression) | data structure; union-find | Merge duplicate customer records that share an email or phone number (entity resolution). | ⏳ | ⏳ | ⏳ |
 | 46 | 19 | Connected components with disjoint sets | graphs; union-find | Group accounts linked by shared devices into fraud rings. | ⏳ | ⏳ | ⏳ |
-| 47 | 20 | Breadth-first search | graphs; traversal | Fewest connections between two people in a social network; fewest hops in a network. | ⏳ | ⏳ | ⏳ |
-| 48 | 20 | Depth-first search | graphs; traversal | Detect circular references between spreadsheet cells or software modules. | ⏳ | ⏳ | ⏳ |
-| 49 | 20 | Topological sort | graphs; DAG | Order build steps, course prerequisites or ETL jobs so every dependency runs first. | ⏳ | ⏳ | ⏳ |
-| 50 | 20 | Strongly connected components | graphs | Find groups of accounts that all send money to each other (circular payments, a money-laundering signal). | ⏳ | ⏳ | ⏳ |
-| 51 | 21 | Kruskal's algorithm | graphs; greedy; MST | Lay fibre-optic cable to connect towns at least total cost. | ⏳ | ⏳ | ⏳ |
-| 52 | 21 | Prim's algorithm | graphs; greedy; MST | Design a minimum-cost electrical or water network from a central plant. | ⏳ | ⏳ | ⏳ |
+| 47 | 20 | [Breadth-first search](algorithms/ch20_bfs) | graphs; traversal | Fewest connections between two people in a social network; fewest hops in a network. | ✅ | ✅ | ✅ |
+| 48 | 20 | [Depth-first search](algorithms/ch20_dfs) | graphs; traversal | Detect circular references between spreadsheet cells or software modules. | ✅ | ✅ | ✅ |
+| 49 | 20 | [Topological sort](algorithms/ch20_topological_sort) | graphs; DAG | Order build steps, course prerequisites or ETL jobs so every dependency runs first. | ✅ | ✅ | ✅ |
+| 50 | 20 | [Strongly connected components](algorithms/ch20_scc) | graphs | Find groups of accounts that all send money to each other (circular payments, a money-laundering signal). | ✅ | ✅ | ✅ |
+| 51 | 21 | [Kruskal's algorithm](algorithms/ch21_kruskal) | graphs; greedy; MST | Lay fibre-optic cable to connect towns at least total cost. | ✅ | ✅ | ✅ |
+| 52 | 21 | [Prim's algorithm](algorithms/ch21_prim) | graphs; greedy; MST | Design a minimum-cost electrical or water network from a central plant. | ✅ | ✅ | ✅ |
 | 53 | 22 | Bellman-Ford | graphs; shortest paths; DP | Detect currency-arbitrage loops (negative cycles in log exchange rates). | ⏳ | ⏳ | ⏳ |
 | 54 | 22 | Shortest paths in a DAG | graphs; shortest paths; DAG | Critical path of a construction project (PERT): the longest chain of dependent tasks. | ⏳ | ⏳ | ⏳ |
 | 55 | 22 | Dijkstra's algorithm | graphs; shortest paths; greedy | Fastest route in a navigation app or delivery routing. | ⏳ | ⏳ | ⏳ |
