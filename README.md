@@ -49,9 +49,11 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 | [Rod cutting](algorithms/ch14_rod_cutting) (§14.1) | Cutting steel bars for the most revenue | [Python](algorithms/ch14_rod_cutting/python/rod_cutting.py) · [Java](algorithms/ch14_rod_cutting/java/RodCutting.java) | [MP4](algorithms/ch14_rod_cutting/video/rod_cutting.mp4) |
 | [Matrix-chain multiplication](algorithms/ch14_matrix_chain) (§14.2) | Ordering the products in a scoring pipeline | [Python](algorithms/ch14_matrix_chain/python/matrix_chain.py) · [Java](algorithms/ch14_matrix_chain/java/MatrixChain.java) | [MP4](algorithms/ch14_matrix_chain/video/matrix_chain.mp4) |
 | [Longest common subsequence](algorithms/ch14_lcs) (§14.4) | Diffing two versions of a loan agreement | [Python](algorithms/ch14_lcs/python/lcs.py) · [Java](algorithms/ch14_lcs/java/LCS.java) | [MP4](algorithms/ch14_lcs/video/lcs.mp4) |
+| [Optimal binary search tree](algorithms/ch14_optimal_bst) (§14.5) | A spell-checker's lookup tree for banking chat | [Python](algorithms/ch14_optimal_bst/python/optimal_bst.py) · [Java](algorithms/ch14_optimal_bst/java/OptimalBST.java) | [MP4](algorithms/ch14_optimal_bst/video/optimal_bst.mp4) |
 | [Activity selection](algorithms/ch15_activity_selection) (§15.1) | Booking a hospital operating theatre | [Python](algorithms/ch15_activity_selection/python/activity_selection.py) · [Java](algorithms/ch15_activity_selection/java/ActivitySelection.java) | [MP4](algorithms/ch15_activity_selection/video/activity_selection.mp4) |
 | [Fractional knapsack](algorithms/ch15_fractional_knapsack) (§15.2) | Loading a barge with divisible cargo | [Python](algorithms/ch15_fractional_knapsack/python/fractional_knapsack.py) · [Java](algorithms/ch15_fractional_knapsack/java/FractionalKnapsack.java) | [MP4](algorithms/ch15_fractional_knapsack/video/fractional_knapsack.mp4) |
 | [Huffman codes](algorithms/ch15_huffman) (§15.3) | Compressing a payment gateway's status log | [Python](algorithms/ch15_huffman/python/huffman.py) · [Java](algorithms/ch15_huffman/java/Huffman.java) | [MP4](algorithms/ch15_huffman/video/huffman.mp4) |
+| [Offline caching (furthest in future)](algorithms/ch15_offline_caching) (§15.4) | Benchmarking a bank API's FX-rate cache | [Python](algorithms/ch15_offline_caching/python/offline_caching.py) · [Java](algorithms/ch15_offline_caching/java/OfflineCaching.java) | [MP4](algorithms/ch15_offline_caching/video/offline_caching.mp4) |
 | [Order-statistic tree](algorithms/ch17_order_statistic_tree) (§17.1) | A live trading-challenge leaderboard | [Python](algorithms/ch17_order_statistic_tree/python/order_statistic_tree.py) · [Java](algorithms/ch17_order_statistic_tree/java/OrderStatisticTree.java) | [MP4](algorithms/ch17_order_statistic_tree/video/order_statistic_tree.mp4) |
 | [Interval tree](algorithms/ch17_interval_tree) (§17.3) | Which meetings clash with a time slot? | [Python](algorithms/ch17_interval_tree/python/interval_tree.py) · [Java](algorithms/ch17_interval_tree/java/IntervalTree.java) | [MP4](algorithms/ch17_interval_tree/video/interval_tree.mp4) |
 | [Breadth-first search](algorithms/ch20_bfs) (§20.2) | Fewest hops across KL rail interchanges | [Python](algorithms/ch20_bfs/python/bfs.py) · [Java](algorithms/ch20_bfs/java/BreadthFirstSearch.java) | [MP4](algorithms/ch20_bfs/video/bfs.mp4) |
@@ -60,6 +62,9 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 | [Strongly connected components](algorithms/ch20_scc) (§20.5) | Spotting circular payments between accounts | [Python](algorithms/ch20_scc/python/scc.py) · [Java](algorithms/ch20_scc/java/StronglyConnectedComponents.java) | [MP4](algorithms/ch20_scc/video/scc.mp4) |
 | [Kruskal's algorithm](algorithms/ch21_kruskal) (§21.2) | Laying fibre between district towns at least cost | [Python](algorithms/ch21_kruskal/python/kruskal.py) · [Java](algorithms/ch21_kruskal/java/Kruskal.java) | [MP4](algorithms/ch21_kruskal/video/kruskal.mp4) |
 | [Prim's algorithm](algorithms/ch21_prim) (§21.2) | Planning power lines from a substation | [Python](algorithms/ch21_prim/python/prim.py) · [Java](algorithms/ch21_prim/java/Prim.java) | [MP4](algorithms/ch21_prim/video/prim.mp4) |
+| [Bellman-Ford algorithm](algorithms/ch22_bellman_ford) (§22.1) | Spotting a currency-arbitrage loop | [Python](algorithms/ch22_bellman_ford/python/bellman_ford.py) · [Java](algorithms/ch22_bellman_ford/java/BellmanFord.java) | [MP4](algorithms/ch22_bellman_ford/video/bellman_ford.mp4) |
+| [Shortest paths in a DAG](algorithms/ch22_dag_shortest_paths) (§22.2) | Critical path of a product launch | [Python](algorithms/ch22_dag_shortest_paths/python/dag_shortest_paths.py) · [Java](algorithms/ch22_dag_shortest_paths/java/DagShortestPaths.java) | [MP4](algorithms/ch22_dag_shortest_paths/video/dag_shortest_paths.mp4) |
+| [Dijkstra's algorithm](algorithms/ch22_dijkstra) (§22.3) | Fastest delivery routes from a parcel hub | [Python](algorithms/ch22_dijkstra/python/dijkstra.py) · [Java](algorithms/ch22_dijkstra/java/Dijkstra.java) | [MP4](algorithms/ch22_dijkstra/video/dijkstra.mp4) |
 <!-- DONE END -->
 
 ## Repository layout
@@ -114,11 +119,11 @@ algorithms/chNN_<name>/
 | 31 | 14 | [Rod cutting](algorithms/ch14_rod_cutting) | dynamic programming | Cut steel bars, timber or fabric into lengths that maximise revenue. | ✅ | ✅ | ✅ |
 | 32 | 14 | [Matrix-chain multiplication](algorithms/ch14_matrix_chain) | dynamic programming; matrices | Choose the cheapest order to multiply a chain of matrices in a graphics or ML pipeline; query-plan join ordering is a close cousin. | ✅ | ✅ | ✅ |
 | 33 | 14 | [Longest common subsequence](algorithms/ch14_lcs) | dynamic programming; strings | Diff two versions of a contract or source file; compare DNA sequences. | ✅ | ✅ | ✅ |
-| 34 | 14 | Optimal binary search tree | dynamic programming; trees | Build a lookup tree for a spell-checker where frequent words are found fastest. | ⏳ | ⏳ | ⏳ |
+| 34 | 14 | [Optimal binary search tree](algorithms/ch14_optimal_bst) | dynamic programming; trees | Build a lookup tree for a spell-checker where frequent words are found fastest. | ✅ | ✅ | ✅ |
 | 35 | 15 | [Activity selection](algorithms/ch15_activity_selection) | greedy; scheduling | Book the most meetings into one conference room. | ✅ | ✅ | ✅ |
 | 36 | 15 | [Fractional knapsack](algorithms/ch15_fractional_knapsack) | greedy | Load a cargo plane with divisible goods (grain, fuel) to maximise value. | ✅ | ✅ | ✅ |
 | 37 | 15 | [Huffman codes](algorithms/ch15_huffman) | greedy; compression | Compress text or log files (used inside ZIP/DEFLATE and JPEG). | ✅ | ✅ | ✅ |
-| 38 | 15 | Offline caching (furthest-in-future) | greedy; caching | Compute the best possible cache hit rate from a recorded access trace, as a benchmark for real cache policies. | ⏳ | ⏳ | ⏳ |
+| 38 | 15 | [Offline caching (furthest-in-future)](algorithms/ch15_offline_caching) | greedy; caching | Compute the best possible cache hit rate from a recorded access trace, as a benchmark for real cache policies. | ✅ | ✅ | ✅ |
 | 39 | 16 | Multipop stack | amortized analysis | Cancel the last k orders in a trading session; show the average cost is still O(1). | ⏳ | ⏳ | ⏳ |
 | 40 | 16 | Binary counter | amortized analysis | Version counters and odometers: why incrementing is O(1) on average. | ⏳ | ⏳ | ⏳ |
 | 41 | 16 | Dynamic tables (doubling and halving) | amortized analysis; data structure | Growable arrays such as Python lists and Java ArrayList. | ⏳ | ⏳ | ⏳ |
@@ -133,9 +138,9 @@ algorithms/chNN_<name>/
 | 50 | 20 | [Strongly connected components](algorithms/ch20_scc) | graphs | Find groups of accounts that all send money to each other (circular payments, a money-laundering signal). | ✅ | ✅ | ✅ |
 | 51 | 21 | [Kruskal's algorithm](algorithms/ch21_kruskal) | graphs; greedy; MST | Lay fibre-optic cable to connect towns at least total cost. | ✅ | ✅ | ✅ |
 | 52 | 21 | [Prim's algorithm](algorithms/ch21_prim) | graphs; greedy; MST | Design a minimum-cost electrical or water network from a central plant. | ✅ | ✅ | ✅ |
-| 53 | 22 | Bellman-Ford | graphs; shortest paths; DP | Detect currency-arbitrage loops (negative cycles in log exchange rates). | ⏳ | ⏳ | ⏳ |
-| 54 | 22 | Shortest paths in a DAG | graphs; shortest paths; DAG | Critical path of a construction project (PERT): the longest chain of dependent tasks. | ⏳ | ⏳ | ⏳ |
-| 55 | 22 | Dijkstra's algorithm | graphs; shortest paths; greedy | Fastest route in a navigation app or delivery routing. | ⏳ | ⏳ | ⏳ |
+| 53 | 22 | [Bellman-Ford](algorithms/ch22_bellman_ford) | graphs; shortest paths; DP | Detect currency-arbitrage loops (negative cycles in log exchange rates). | ✅ | ✅ | ✅ |
+| 54 | 22 | [Shortest paths in a DAG](algorithms/ch22_dag_shortest_paths) | graphs; shortest paths; DAG | Critical path of a construction project (PERT): the longest chain of dependent tasks. | ✅ | ✅ | ✅ |
+| 55 | 22 | [Dijkstra's algorithm](algorithms/ch22_dijkstra) | graphs; shortest paths; greedy | Fastest route in a navigation app or delivery routing. | ✅ | ✅ | ✅ |
 | 56 | 22 | Difference constraints | graphs; shortest paths | Schedule tasks with 'at least / at most k hours apart' rules, e.g. shift or exam timetabling. | ⏳ | ⏳ | ⏳ |
 | 57 | 23 | APSP by repeated squaring | graphs; DP; matrices | Travel-time table between every pair of cities in a region. | ⏳ | ⏳ | ⏳ |
 | 58 | 23 | Floyd-Warshall | graphs; DP | Distance matrix between all warehouses for logistics planning. | ⏳ | ⏳ | ⏳ |
