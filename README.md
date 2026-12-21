@@ -65,6 +65,11 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 | [Bellman-Ford algorithm](algorithms/ch22_bellman_ford) (§22.1) | Spotting a currency-arbitrage loop | [Python](algorithms/ch22_bellman_ford/python/bellman_ford.py) · [Java](algorithms/ch22_bellman_ford/java/BellmanFord.java) | [MP4](algorithms/ch22_bellman_ford/video/bellman_ford.mp4) |
 | [Shortest paths in a DAG](algorithms/ch22_dag_shortest_paths) (§22.2) | Critical path of a product launch | [Python](algorithms/ch22_dag_shortest_paths/python/dag_shortest_paths.py) · [Java](algorithms/ch22_dag_shortest_paths/java/DagShortestPaths.java) | [MP4](algorithms/ch22_dag_shortest_paths/video/dag_shortest_paths.mp4) |
 | [Dijkstra's algorithm](algorithms/ch22_dijkstra) (§22.3) | Fastest delivery routes from a parcel hub | [Python](algorithms/ch22_dijkstra/python/dijkstra.py) · [Java](algorithms/ch22_dijkstra/java/Dijkstra.java) | [MP4](algorithms/ch22_dijkstra/video/dijkstra.mp4) |
+| [Difference constraints](algorithms/ch22_difference_constraints) (§22.4) | Timing a bank's overnight batch jobs | [Python](algorithms/ch22_difference_constraints/python/difference_constraints.py) · [Java](algorithms/ch22_difference_constraints/java/DifferenceConstraints.java) | [MP4](algorithms/ch22_difference_constraints/video/difference_constraints.mp4) |
+| [APSP by repeated squaring](algorithms/ch23_apsp_repeated_squaring) (§23.1) | Travel-time table between Klang Valley towns | [Python](algorithms/ch23_apsp_repeated_squaring/python/apsp_repeated_squaring.py) · [Java](algorithms/ch23_apsp_repeated_squaring/java/ApspRepeatedSquaring.java) | [MP4](algorithms/ch23_apsp_repeated_squaring/video/apsp_repeated_squaring.mp4) |
+| [Floyd-Warshall](algorithms/ch23_floyd_warshall) (§23.2) | Truck travel-time matrix between warehouses | [Python](algorithms/ch23_floyd_warshall/python/floyd_warshall.py) · [Java](algorithms/ch23_floyd_warshall/java/FloydWarshall.java) | [MP4](algorithms/ch23_floyd_warshall/video/floyd_warshall.mp4) |
+| [Transitive closure](algorithms/ch23_transitive_closure) (§23.2) | Who can approve whom in a finance team | [Python](algorithms/ch23_transitive_closure/python/transitive_closure.py) · [Java](algorithms/ch23_transitive_closure/java/TransitiveClosure.java) | [MP4](algorithms/ch23_transitive_closure/video/transitive_closure.mp4) |
+| [Johnson's algorithm](algorithms/ch23_johnson) (§23.3) | Freight costs with backhaul rebates | [Python](algorithms/ch23_johnson/python/johnson.py) · [Java](algorithms/ch23_johnson/java/Johnson.java) | [MP4](algorithms/ch23_johnson/video/johnson.mp4) |
 <!-- DONE END -->
 
 ## Repository layout
@@ -141,11 +146,11 @@ algorithms/chNN_<name>/
 | 53 | 22 | [Bellman-Ford](algorithms/ch22_bellman_ford) | graphs; shortest paths; DP | Detect currency-arbitrage loops (negative cycles in log exchange rates). | ✅ | ✅ | ✅ |
 | 54 | 22 | [Shortest paths in a DAG](algorithms/ch22_dag_shortest_paths) | graphs; shortest paths; DAG | Critical path of a construction project (PERT): the longest chain of dependent tasks. | ✅ | ✅ | ✅ |
 | 55 | 22 | [Dijkstra's algorithm](algorithms/ch22_dijkstra) | graphs; shortest paths; greedy | Fastest route in a navigation app or delivery routing. | ✅ | ✅ | ✅ |
-| 56 | 22 | Difference constraints | graphs; shortest paths | Schedule tasks with 'at least / at most k hours apart' rules, e.g. shift or exam timetabling. | ⏳ | ⏳ | ⏳ |
-| 57 | 23 | APSP by repeated squaring | graphs; DP; matrices | Travel-time table between every pair of cities in a region. | ⏳ | ⏳ | ⏳ |
-| 58 | 23 | Floyd-Warshall | graphs; DP | Distance matrix between all warehouses for logistics planning. | ⏳ | ⏳ | ⏳ |
-| 59 | 23 | Transitive closure | graphs; DP | Who can, directly or indirectly, approve whom in an access-control hierarchy. | ⏳ | ⏳ | ⏳ |
-| 60 | 23 | Johnson's algorithm | graphs; shortest paths | All-pairs routing costs on large sparse networks with some negative costs (rebates, credits). | ⏳ | ⏳ | ⏳ |
+| 56 | 22 | [Difference constraints](algorithms/ch22_difference_constraints) | graphs; shortest paths | Schedule tasks with 'at least / at most k hours apart' rules, e.g. shift or exam timetabling. | ✅ | ✅ | ✅ |
+| 57 | 23 | [APSP by repeated squaring](algorithms/ch23_apsp_repeated_squaring) | graphs; DP; matrices | Travel-time table between every pair of cities in a region. | ✅ | ✅ | ✅ |
+| 58 | 23 | [Floyd-Warshall](algorithms/ch23_floyd_warshall) | graphs; DP | Distance matrix between all warehouses for logistics planning. | ✅ | ✅ | ✅ |
+| 59 | 23 | [Transitive closure](algorithms/ch23_transitive_closure) | graphs; DP | Who can, directly or indirectly, approve whom in an access-control hierarchy. | ✅ | ✅ | ✅ |
+| 60 | 23 | [Johnson's algorithm](algorithms/ch23_johnson) | graphs; shortest paths | All-pairs routing costs on large sparse networks with some negative costs (rebates, credits). | ✅ | ✅ | ✅ |
 | 61 | 24 | Ford-Fulkerson method | graphs; network flow | Maximum throughput of goods through a supply network with capacity limits. | ⏳ | ⏳ | ⏳ |
 | 62 | 24 | Edmonds-Karp | graphs; network flow | Maximum data throughput between two data centres through a network of links. | ⏳ | ⏳ | ⏳ |
 | 63 | 24 | Maximum bipartite matching via flow | graphs; network flow; matching | Match delivery drivers to orders they are qualified for, as many as possible. | ⏳ | ⏳ | ⏳ |
