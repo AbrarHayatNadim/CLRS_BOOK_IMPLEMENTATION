@@ -34,6 +34,12 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 | [Simultaneous minimum and maximum](algorithms/ch09_min_max) (§9.1) | A stock's intraday low and high | [Python](algorithms/ch09_min_max/python/min_max.py) · [Java](algorithms/ch09_min_max/java/MinMax.java) | [MP4](algorithms/ch09_min_max/video/min_max.mp4) |
 | [Randomized select](algorithms/ch09_randomized_select) (§9.2) | Median condo asking price | [Python](algorithms/ch09_randomized_select/python/randomized_select.py) · [Java](algorithms/ch09_randomized_select/java/RandomizedSelect.java) | [MP4](algorithms/ch09_randomized_select/video/randomized_select.mp4) |
 | [Deterministic linear-time select](algorithms/ch09_select) (§9.3) | p95 API latency with a guarantee | [Python](algorithms/ch09_select/python/select_linear.py) · [Java](algorithms/ch09_select/java/Select.java) | [MP4](algorithms/ch09_select/video/select_linear.mp4) |
+| [Stack](algorithms/ch10_stack) (§10.1) | Checking spreadsheet formula brackets | [Python](algorithms/ch10_stack/python/stack.py) · [Java](algorithms/ch10_stack/java/BracketStack.java) | [MP4](algorithms/ch10_stack/video/stack.mp4) |
+| [Queue](algorithms/ch10_queue) (§10.1) | A first-come, first-served support desk | [Python](algorithms/ch10_queue/python/queue_array.py) · [Java](algorithms/ch10_queue/java/TicketQueue.java) | [MP4](algorithms/ch10_queue/video/queue_array.mp4) |
+| [Doubly linked list with sentinel](algorithms/ch10_linked_list) (§10.2) | An LRU cache of FX quotes | [Python](algorithms/ch10_linked_list/python/linked_list.py) · [Java](algorithms/ch10_linked_list/java/LruList.java) | [MP4](algorithms/ch10_linked_list/video/linked_list.mp4) |
+| [Rooted trees (left-child, right-sibling)](algorithms/ch10_rooted_trees) (§10.3) | An org chart with any number of reports | [Python](algorithms/ch10_rooted_trees/python/rooted_trees.py) · [Java](algorithms/ch10_rooted_trees/java/OrgChart.java) | [MP4](algorithms/ch10_rooted_trees/video/rooted_trees.mp4) |
+| [Direct-address table](algorithms/ch11_direct_address) (§11.1) | Bus seat bookings by seat number | [Python](algorithms/ch11_direct_address/python/direct_address.py) · [Java](algorithms/ch11_direct_address/java/DirectAddress.java) | [MP4](algorithms/ch11_direct_address/video/direct_address.mp4) |
+| [Hashing with chaining](algorithms/ch11_chaining) (§11.2) | Customer lookup by email | [Python](algorithms/ch11_chaining/python/chaining.py) · [Java](algorithms/ch11_chaining/java/Chaining.java) | [MP4](algorithms/ch11_chaining/video/chaining.mp4) |
 <!-- DONE END -->
 
 ## Repository layout
@@ -73,12 +79,12 @@ algorithms/chNN_<name>/
 | 16 | 9 | [Simultaneous minimum and maximum](algorithms/ch09_min_max) | order statistics | Find a stock's daily low and high from tick data with about 1.5n comparisons. | ✅ | ✅ | ✅ |
 | 17 | 9 | [Randomized select](algorithms/ch09_randomized_select) | divide-and-conquer; randomized; order statistics | Find the median house price in a city without sorting all listings. | ✅ | ✅ | ✅ |
 | 18 | 9 | [Deterministic linear-time select](algorithms/ch09_select) | divide-and-conquer; order statistics | Find the 99th-percentile server response time with a worst-case linear guarantee. | ✅ | ✅ | ✅ |
-| 19 | 10 | Stack | data structure | Undo/redo in an editor; matching brackets in a formula parser. | ⏳ | ⏳ | ⏳ |
-| 20 | 10 | Queue | data structure | First-come-first-served customer-support tickets or print jobs. | ⏳ | ⏳ | ⏳ |
-| 21 | 10 | Linked list (doubly linked, with sentinel) | data structure | Browser back/forward history; an LRU cache's recency list. | ⏳ | ⏳ | ⏳ |
-| 22 | 10 | Rooted trees (left-child, right-sibling) | data structure; trees | Represent an organisation chart or a file system with any number of children per node. | ⏳ | ⏳ | ⏳ |
-| 23 | 11 | Direct-address table | data structure; hashing | Look up seat bookings by seat number in a small theatre. | ⏳ | ⏳ | ⏳ |
-| 24 | 11 | Hashing with chaining | data structure; hashing | Look up customer records by email address in constant expected time. | ⏳ | ⏳ | ⏳ |
+| 19 | 10 | [Stack](algorithms/ch10_stack) | data structure | Undo/redo in an editor; matching brackets in a formula parser. | ✅ | ✅ | ✅ |
+| 20 | 10 | [Queue](algorithms/ch10_queue) | data structure | First-come-first-served customer-support tickets or print jobs. | ✅ | ✅ | ✅ |
+| 21 | 10 | [Linked list (doubly linked, with sentinel)](algorithms/ch10_linked_list) | data structure | Browser back/forward history; an LRU cache's recency list. | ✅ | ✅ | ✅ |
+| 22 | 10 | [Rooted trees (left-child, right-sibling)](algorithms/ch10_rooted_trees) | data structure; trees | Represent an organisation chart or a file system with any number of children per node. | ✅ | ✅ | ✅ |
+| 23 | 11 | [Direct-address table](algorithms/ch11_direct_address) | data structure; hashing | Look up seat bookings by seat number in a small theatre. | ✅ | ✅ | ✅ |
+| 24 | 11 | [Hashing with chaining](algorithms/ch11_chaining) | data structure; hashing | Look up customer records by email address in constant expected time. | ✅ | ✅ | ✅ |
 | 25 | 11 | Hash functions (division, multiplication, universal) | hashing; randomized | Spread user IDs evenly across database shards and resist adversarial keys. | ⏳ | ⏳ | ⏳ |
 | 26 | 11 | Open addressing | data structure; hashing | Memory-compact symbol tables inside compilers. | ⏳ | ⏳ | ⏳ |
 | 27 | 11 | Linear probing | data structure; hashing | Cache-friendly hash maps in high-throughput systems (e.g. in-memory key-value stores). | ⏳ | ⏳ | ⏳ |
