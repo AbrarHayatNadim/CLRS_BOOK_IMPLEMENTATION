@@ -1,0 +1,146 @@
+# CLRS, implemented: every algorithm, a real-world problem, Java + Python, animated
+
+**Abrar Hayat Nadim** · [Project page](https://abrarhayatnadim.github.io/research/clrs/)
+
+A long-running project to implement every algorithm in *Introduction to Algorithms* (Cormen, Leiserson, Rivest, Stein; **4th edition**, MIT Press, 2022). For each one:
+
+1. **A real-world problem** it solves, with a small realistic dataset.
+2. **Python and Java implementations** that follow the book's pseudocode, with tests.
+3. **An animated video** showing the algorithm working on that problem.
+4. **Explanation slides** on the [project page](https://abrarhayatnadim.github.io/research/clrs/).
+
+## How many algorithms are in CLRS?
+
+By the counting rule below, the 35 print chapters of the 4th edition present **96 algorithms and data structures** across **31 chapters**. Chapters 1, 3, 29 and 34 introduce ideas (asymptotic notation, linear-programming modelling and duality, NP-completeness reductions) rather than new algorithms.
+
+**Counting rule.** One entry per named algorithm or data structure presented in the main text, usually with pseudocode. Helper procedures that serve a single algorithm are listed inside its entry, not counted separately (MERGE belongs to merge sort, MAX-HEAPIFY to heapsort, RELAX to the shortest-path algorithms). Exercises, end-of-chapter problems and the chapters moved online in the 4th edition (Fibonacci heaps, van Emde Boas trees, computational geometry) are not counted. Other counting rules give other totals: counting every named procedure separately gives a much larger number.
+
+The full list, with chapters, CLRS procedure names, tags and real-world problems, is in [`catalog/algorithms.csv`](catalog/algorithms.csv).
+
+## Done so far
+
+| Algorithm | Real-world problem | Code | Video |
+|---|---|---|---|
+| [Merge sort](algorithms/ch02_merge_sort) (Ch. 2.3, divide and conquer) | Put a day's bank transactions from three branches into time order for reconciliation; ties stay in arrival order | [Python](algorithms/ch02_merge_sort/python/merge_sort.py) · [Java](algorithms/ch02_merge_sort/java/MergeSort.java) | [MP4](algorithms/ch02_merge_sort/video/merge_sort_bank_transactions.mp4) |
+
+## Repository layout
+
+```
+catalog/                      algorithms.csv and the script that builds the table below
+algorithms/chNN_<name>/
+    python/                   implementation + unittest tests
+    java/                     implementation + dependency-free tests (Java 17+)
+    data/                     the real-world sample data
+    video/                    animation.html (the source) and the rendered MP4
+    docs/                     explanation
+```
+
+## The catalogue
+
+✅ done · ⏳ planned
+
+<!-- CATALOG START -->
+| # | Ch. | Algorithm | Tags | Real-world problem | Python | Java | Video |
+|---|---|---|---|---|---|---|---|
+| 1 | 2 | Insertion sort | incremental; sorting | Keep a small, nearly sorted list in order as items arrive, e.g. re-ranking a trader's watch list after each price tick. | ⏳ | ⏳ | ⏳ |
+| 2 | 2 | [Merge sort](algorithms/ch02_merge_sort) | divide-and-conquer; sorting; stable | Put a day's bank transactions from several branches into time order for reconciliation, keeping ties in arrival order. | ✅ | ✅ | ✅ |
+| 3 | 4 | Standard matrix multiplication | brute force; matrices | Compute a portfolio's exposures: holdings matrix times risk-factor loadings. | ⏳ | ⏳ | ⏳ |
+| 4 | 4 | Recursive matrix multiplication | divide-and-conquer; matrices | Multiply large blocked matrices in cache-friendly pieces, e.g. image filters on big satellite tiles. | ⏳ | ⏳ | ⏳ |
+| 5 | 4 | Strassen's algorithm | divide-and-conquer; matrices | Speed up very large dense matrix products in scientific computing and graphics pipelines. | ⏳ | ⏳ | ⏳ |
+| 6 | 5 | Hiring problem (randomized) | randomized; probabilistic analysis | Estimate how many times a recruiter will replace a contractor when candidates arrive in random order. | ⏳ | ⏳ | ⏳ |
+| 7 | 5 | Random permutation (Fisher-Yates) | randomized | Shuffle survey questions or A/B test assignments fairly, or shuffle a playlist. | ⏳ | ⏳ | ⏳ |
+| 8 | 5 | Online hiring (secretary problem) | online; randomized | Decide when to accept a rental-flat offer when offers come one at a time and refusals are final. | ⏳ | ⏳ | ⏳ |
+| 9 | 6 | Heapsort | sorting; heap | Sort sensor readings in place on a memory-limited embedded device with a guaranteed O(n lg n). | ⏳ | ⏳ | ⏳ |
+| 10 | 6 | Priority queue (binary heap) | data structure; heap | Serve hospital emergency patients by triage priority, or schedule jobs on a server. | ⏳ | ⏳ | ⏳ |
+| 11 | 7 | Quicksort | divide-and-conquer; sorting | Fast in-memory sorting of product prices for an online shop's 'sort by price' button. | ⏳ | ⏳ | ⏳ |
+| 12 | 7 | Randomized quicksort | divide-and-conquer; randomized; sorting | Sort data that may arrive already ordered (e.g. timestamps) without hitting the worst case. | ⏳ | ⏳ | ⏳ |
+| 13 | 8 | Counting sort | sorting; linear time; stable | Sort exam scores (0-100) for thousands of students in linear time. | ⏳ | ⏳ | ⏳ |
+| 14 | 8 | Radix sort | sorting; linear time | Sort millions of fixed-length IDs (phone numbers, account numbers, postcodes). | ⏳ | ⏳ | ⏳ |
+| 15 | 8 | Bucket sort | sorting; linear time | Sort uniformly spread values such as normalised risk scores in [0, 1). | ⏳ | ⏳ | ⏳ |
+| 16 | 9 | Simultaneous minimum and maximum | order statistics | Find a stock's daily low and high from tick data with about 1.5n comparisons. | ⏳ | ⏳ | ⏳ |
+| 17 | 9 | Randomized select | divide-and-conquer; randomized; order statistics | Find the median house price in a city without sorting all listings. | ⏳ | ⏳ | ⏳ |
+| 18 | 9 | Deterministic linear-time select | divide-and-conquer; order statistics | Find the 99th-percentile server response time with a worst-case linear guarantee. | ⏳ | ⏳ | ⏳ |
+| 19 | 10 | Stack | data structure | Undo/redo in an editor; matching brackets in a formula parser. | ⏳ | ⏳ | ⏳ |
+| 20 | 10 | Queue | data structure | First-come-first-served customer-support tickets or print jobs. | ⏳ | ⏳ | ⏳ |
+| 21 | 10 | Linked list (doubly linked, with sentinel) | data structure | Browser back/forward history; an LRU cache's recency list. | ⏳ | ⏳ | ⏳ |
+| 22 | 10 | Rooted trees (left-child, right-sibling) | data structure; trees | Represent an organisation chart or a file system with any number of children per node. | ⏳ | ⏳ | ⏳ |
+| 23 | 11 | Direct-address table | data structure; hashing | Look up seat bookings by seat number in a small theatre. | ⏳ | ⏳ | ⏳ |
+| 24 | 11 | Hashing with chaining | data structure; hashing | Look up customer records by email address in constant expected time. | ⏳ | ⏳ | ⏳ |
+| 25 | 11 | Hash functions (division, multiplication, universal) | hashing; randomized | Spread user IDs evenly across database shards and resist adversarial keys. | ⏳ | ⏳ | ⏳ |
+| 26 | 11 | Open addressing | data structure; hashing | Memory-compact symbol tables inside compilers. | ⏳ | ⏳ | ⏳ |
+| 27 | 11 | Linear probing | data structure; hashing | Cache-friendly hash maps in high-throughput systems (e.g. in-memory key-value stores). | ⏳ | ⏳ | ⏳ |
+| 28 | 12 | Binary search tree | data structure; trees | Keep a dictionary of words in sorted order with search, insert and delete. | ⏳ | ⏳ | ⏳ |
+| 29 | 12 | Inorder tree walk | trees; traversal | Print all accounts in sorted order of account number from a BST index. | ⏳ | ⏳ | ⏳ |
+| 30 | 13 | Red-black tree | data structure; balanced trees | An order book keeping buy and sell orders sorted by price with O(lg n) updates (as in Java's TreeMap). | ⏳ | ⏳ | ⏳ |
+| 31 | 14 | Rod cutting | dynamic programming | Cut steel bars, timber or fabric into lengths that maximise revenue. | ⏳ | ⏳ | ⏳ |
+| 32 | 14 | Matrix-chain multiplication | dynamic programming; matrices | Choose the cheapest order to multiply a chain of matrices in a graphics or ML pipeline; query-plan join ordering is a close cousin. | ⏳ | ⏳ | ⏳ |
+| 33 | 14 | Longest common subsequence | dynamic programming; strings | Diff two versions of a contract or source file; compare DNA sequences. | ⏳ | ⏳ | ⏳ |
+| 34 | 14 | Optimal binary search tree | dynamic programming; trees | Build a lookup tree for a spell-checker where frequent words are found fastest. | ⏳ | ⏳ | ⏳ |
+| 35 | 15 | Activity selection | greedy; scheduling | Book the most meetings into one conference room. | ⏳ | ⏳ | ⏳ |
+| 36 | 15 | Fractional knapsack | greedy | Load a cargo plane with divisible goods (grain, fuel) to maximise value. | ⏳ | ⏳ | ⏳ |
+| 37 | 15 | Huffman codes | greedy; compression | Compress text or log files (used inside ZIP/DEFLATE and JPEG). | ⏳ | ⏳ | ⏳ |
+| 38 | 15 | Offline caching (furthest-in-future) | greedy; caching | Compute the best possible cache hit rate from a recorded access trace, as a benchmark for real cache policies. | ⏳ | ⏳ | ⏳ |
+| 39 | 16 | Multipop stack | amortized analysis | Cancel the last k orders in a trading session; show the average cost is still O(1). | ⏳ | ⏳ | ⏳ |
+| 40 | 16 | Binary counter | amortized analysis | Version counters and odometers: why incrementing is O(1) on average. | ⏳ | ⏳ | ⏳ |
+| 41 | 16 | Dynamic tables (doubling and halving) | amortized analysis; data structure | Growable arrays such as Python lists and Java ArrayList. | ⏳ | ⏳ | ⏳ |
+| 42 | 17 | Order-statistic tree | data structure; augmented trees | Live leaderboard: a player's rank, or who is k-th, after every score update. | ⏳ | ⏳ | ⏳ |
+| 43 | 17 | Interval tree | data structure; augmented trees | Find meetings or hotel bookings that overlap a requested time slot. | ⏳ | ⏳ | ⏳ |
+| 44 | 18 | B-tree | data structure; external memory | Database and file-system indexes on disk (MySQL InnoDB, NTFS, many others use B-tree variants). | ⏳ | ⏳ | ⏳ |
+| 45 | 19 | Disjoint-set forest (union by rank, path compression) | data structure; union-find | Merge duplicate customer records that share an email or phone number (entity resolution). | ⏳ | ⏳ | ⏳ |
+| 46 | 19 | Connected components with disjoint sets | graphs; union-find | Group accounts linked by shared devices into fraud rings. | ⏳ | ⏳ | ⏳ |
+| 47 | 20 | Breadth-first search | graphs; traversal | Fewest connections between two people in a social network; fewest hops in a network. | ⏳ | ⏳ | ⏳ |
+| 48 | 20 | Depth-first search | graphs; traversal | Detect circular references between spreadsheet cells or software modules. | ⏳ | ⏳ | ⏳ |
+| 49 | 20 | Topological sort | graphs; DAG | Order build steps, course prerequisites or ETL jobs so every dependency runs first. | ⏳ | ⏳ | ⏳ |
+| 50 | 20 | Strongly connected components | graphs | Find groups of accounts that all send money to each other (circular payments, a money-laundering signal). | ⏳ | ⏳ | ⏳ |
+| 51 | 21 | Kruskal's algorithm | graphs; greedy; MST | Lay fibre-optic cable to connect towns at least total cost. | ⏳ | ⏳ | ⏳ |
+| 52 | 21 | Prim's algorithm | graphs; greedy; MST | Design a minimum-cost electrical or water network from a central plant. | ⏳ | ⏳ | ⏳ |
+| 53 | 22 | Bellman-Ford | graphs; shortest paths; DP | Detect currency-arbitrage loops (negative cycles in log exchange rates). | ⏳ | ⏳ | ⏳ |
+| 54 | 22 | Shortest paths in a DAG | graphs; shortest paths; DAG | Critical path of a construction project (PERT): the longest chain of dependent tasks. | ⏳ | ⏳ | ⏳ |
+| 55 | 22 | Dijkstra's algorithm | graphs; shortest paths; greedy | Fastest route in a navigation app or delivery routing. | ⏳ | ⏳ | ⏳ |
+| 56 | 22 | Difference constraints | graphs; shortest paths | Schedule tasks with 'at least / at most k hours apart' rules, e.g. shift or exam timetabling. | ⏳ | ⏳ | ⏳ |
+| 57 | 23 | APSP by repeated squaring | graphs; DP; matrices | Travel-time table between every pair of cities in a region. | ⏳ | ⏳ | ⏳ |
+| 58 | 23 | Floyd-Warshall | graphs; DP | Distance matrix between all warehouses for logistics planning. | ⏳ | ⏳ | ⏳ |
+| 59 | 23 | Transitive closure | graphs; DP | Who can, directly or indirectly, approve whom in an access-control hierarchy. | ⏳ | ⏳ | ⏳ |
+| 60 | 23 | Johnson's algorithm | graphs; shortest paths | All-pairs routing costs on large sparse networks with some negative costs (rebates, credits). | ⏳ | ⏳ | ⏳ |
+| 61 | 24 | Ford-Fulkerson method | graphs; network flow | Maximum throughput of goods through a supply network with capacity limits. | ⏳ | ⏳ | ⏳ |
+| 62 | 24 | Edmonds-Karp | graphs; network flow | Maximum data throughput between two data centres through a network of links. | ⏳ | ⏳ | ⏳ |
+| 63 | 24 | Maximum bipartite matching via flow | graphs; network flow; matching | Match delivery drivers to orders they are qualified for, as many as possible. | ⏳ | ⏳ | ⏳ |
+| 64 | 25 | Hopcroft-Karp | graphs; matching | Large-scale assignment of students to project slots they applied for. | ⏳ | ⏳ | ⏳ |
+| 65 | 25 | Gale-Shapley stable marriage | graphs; matching; stable matching | Match medical residents to hospitals (as in the US National Resident Matching Program). | ⏳ | ⏳ | ⏳ |
+| 66 | 25 | Hungarian algorithm (assignment problem) | graphs; matching; optimisation | Assign auditors to client sites to minimise total travel cost. | ⏳ | ⏳ | ⏳ |
+| 67 | 26 | Parallel Fibonacci (fork-join) | parallel | Teaching example of fork-join parallelism; the same pattern parallelises recursive pricing models. | ⏳ | ⏳ | ⏳ |
+| 68 | 26 | Parallel matrix multiplication | parallel; matrices | Multi-core risk calculations on large covariance matrices. | ⏳ | ⏳ | ⏳ |
+| 69 | 26 | Parallel merge sort | parallel; divide-and-conquer; sorting | Sort billions of log records on a multi-core server. | ⏳ | ⏳ | ⏳ |
+| 70 | 27 | Waiting for an elevator (rent-or-buy) | online | Decide whether to keep renting cloud servers or buy them, without knowing future demand. | ⏳ | ⏳ | ⏳ |
+| 71 | 27 | Move-to-front list | online; self-organising lists | Keep recently used contacts or commands at the top of a list. | ⏳ | ⏳ | ⏳ |
+| 72 | 27 | Online caching (LRU, randomized marking) | online; caching; randomized | Web-browser and CDN cache eviction. | ⏳ | ⏳ | ⏳ |
+| 73 | 28 | LU / LUP decomposition and solving | numerical; matrices | Solve circuit or structural-engineering equation systems; repeated solves in finance models. | ⏳ | ⏳ | ⏳ |
+| 74 | 28 | Matrix inversion via LUP | numerical; matrices | Invert a covariance matrix for portfolio optimisation. | ⏳ | ⏳ | ⏳ |
+| 75 | 28 | Least-squares approximation | numerical; regression | Fit a trend line to monthly sales or a yield curve to bond prices. | ⏳ | ⏳ | ⏳ |
+| 76 | 30 | Fast Fourier transform | divide-and-conquer; signal processing | Audio equalisers, image compression and fast multiplication of very large numbers. | ⏳ | ⏳ | ⏳ |
+| 77 | 31 | Euclid's algorithm | number theory | Simplify fractions; find a common cycle length for recurring payments. | ⏳ | ⏳ | ⏳ |
+| 78 | 31 | Extended Euclid | number theory | Compute modular inverses for RSA keys. | ⏳ | ⏳ | ⏳ |
+| 79 | 31 | Modular linear equation solver | number theory | Solve check-digit and calendar problems (e.g. which weekday a date falls on). | ⏳ | ⏳ | ⏳ |
+| 80 | 31 | Modular exponentiation | number theory; repeated squaring | The core operation behind HTTPS encryption and digital signatures. | ⏳ | ⏳ | ⏳ |
+| 81 | 31 | RSA public-key cryptosystem | number theory; cryptography | Encrypt and sign messages, e.g. software-update signatures. | ⏳ | ⏳ | ⏳ |
+| 82 | 31 | Miller-Rabin primality test | number theory; randomized | Generate large primes for cryptographic keys. | ⏳ | ⏳ | ⏳ |
+| 83 | 32 | Naive string matching | strings | Find a keyword in a short document. | ⏳ | ⏳ | ⏳ |
+| 84 | 32 | Rabin-Karp | strings; hashing | Plagiarism detection: search for many phrases at once. | ⏳ | ⏳ | ⏳ |
+| 85 | 32 | Finite-automaton matching | strings; automata | Network intrusion detection scanning packet streams for a signature. | ⏳ | ⏳ | ⏳ |
+| 86 | 32 | Knuth-Morris-Pratt | strings | Search logs for an error pattern in one pass without backtracking. | ⏳ | ⏳ | ⏳ |
+| 87 | 32 | Suffix array and LCP array | strings | Full-text search indexes and finding repeated sequences in genomes. | ⏳ | ⏳ | ⏳ |
+| 88 | 33 | k-means clustering | machine learning; clustering | Segment bank customers by spending behaviour. | ⏳ | ⏳ | ⏳ |
+| 89 | 33 | Weighted majority (multiplicative weights) | machine learning; online | Combine several analysts' or models' daily market predictions, trusting the accurate ones more. | ⏳ | ⏳ | ⏳ |
+| 90 | 33 | Gradient descent | machine learning; optimisation | Train a credit-risk logistic regression model. | ⏳ | ⏳ | ⏳ |
+| 91 | 35 | Approximate vertex cover | approximation; graphs | Place the fewest security cameras so every corridor is watched (within 2x of optimal). | ⏳ | ⏳ | ⏳ |
+| 92 | 35 | Approximate travelling salesperson (metric) | approximation; graphs | Plan a delivery van's round trip within 2x of the shortest tour. | ⏳ | ⏳ | ⏳ |
+| 93 | 35 | Greedy set cover | approximation; greedy | Choose the fewest suppliers that together stock every required part. | ⏳ | ⏳ | ⏳ |
+| 94 | 35 | Randomized MAX-3-CNF satisfiability | approximation; randomized | Quickly satisfy most scheduling constraints when satisfying all is too hard. | ⏳ | ⏳ | ⏳ |
+| 95 | 35 | Weighted vertex cover by LP rounding | approximation; linear programming | Cheapest set of inspection points covering every pipeline segment. | ⏳ | ⏳ | ⏳ |
+| 96 | 35 | Subset sum (exact and approximation scheme) | approximation; DP | Match a bank deposit to the combination of invoices that adds up to it (payment reconciliation). | ⏳ | ⏳ | ⏳ |
+<!-- CATALOG END -->
+
+## Notes
+
+- Pseudocode is not copied from the book. Each implementation is my own code following the book's procedure names and structure, with the section reference, so readers can follow along with their copy.
+- If your edition differs (the 3rd edition has maximum subarray, the simplex method, push-relabel and Pollard's rho, which the 4th edition removed from print), the chapter numbers will too.

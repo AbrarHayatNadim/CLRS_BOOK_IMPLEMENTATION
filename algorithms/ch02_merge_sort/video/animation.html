@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge sort, animated: reconciling bank transactions (CLRS 2.3)</title>
+<style>
+  html, body { margin: 0; background: #0b1520; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+  #wrap { position: relative; width: 1280px; height: 720px; margin: 0 auto; overflow: hidden; background: #f7f9fc; transform-origin: top left; }
+  .hdr { position: absolute; left: 40px; right: 40px; top: 22px; display: flex; align-items: center; gap: 14px; }
+  .phase { font: 700 14px Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: #1f5f8b; padding: 6px 14px; border-radius: 999px; }
+  .phase.conquer { background: #f47230; } .phase.done { background: #2f6b4f; }
+  .htitle { font: 800 24px Inter, sans-serif; color: #16202e; }
+  .counter { margin-left: auto; font: 600 15px Inter, sans-serif; color: #4a5668; }
+  .counter b { color: #16202e; font-size: 19px; }
+  .card { position: absolute; width: 120px; height: 74px; border-radius: 12px; background: #fff; border: 2px solid #c9d3df;
+          box-shadow: 0 2px 6px rgba(16,32,46,.08); box-sizing: border-box; padding: 8px 10px 6px 44px; }
+  .card svg { position: absolute; left: 9px; top: 12px; width: 28px; height: 20px; }
+  .card .t { font: 800 21px Inter, sans-serif; color: #16202e; line-height: 1.05; }
+  .card .m { font: 500 12.5px Inter, sans-serif; color: #4a5668; margin-top: 3px; white-space: nowrap; }
+  .card .id { position: absolute; left: 10px; bottom: 7px; font: 700 11px Inter, sans-serif; color: #8a94a6; }
+  .card.cmp { border-color: #f47230; box-shadow: 0 0 0 4px rgba(244,114,48,.22); }
+  .card.take { border-color: #f47230; background: #fff3ec; }
+  .card.done { border-color: #2f6b4f; background: #ecf6f1; }
+  .card.tie .t { color: #b3541e; }
+  .ptr { position: absolute; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 14px solid #f47230; }
+  .ptrl { position: absolute; font: 700 12px Inter, sans-serif; color: #b3541e; width: 80px; text-align: center; }
+  .br { position: absolute; height: 2px; background: #c9d3df; }
+  .lvl { position: absolute; left: 12px; font: 600 11px Inter, sans-serif; color: #8a94a6; width: 30px; }
+  .cap { position: absolute; left: 40px; right: 40px; bottom: 26px; min-height: 86px; background: #fff; border-radius: 14px;
+         border: 1px solid #e3e7ee; padding: 14px 20px; box-sizing: border-box; font: 500 20px/1.4 Inter, sans-serif; color: #16202e; display: flex; align-items: center; gap: 16px; }
+  .cap .ic { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; background: #e8f1f8; display: flex; align-items: center; justify-content: center; font: 800 20px Inter, sans-serif; color: #1f5f8b; }
+  .cap b { color: #b3541e; }
+  .overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 90px; box-sizing: border-box; }
+  .ov-title { background: radial-gradient(circle at 85% 20%, #2a7ab3 0%, #1f5f8b 35%, #0f3550 100%); color: #fff; }
+  .ov-title .k { font: 700 16px Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #9ccbf0; }
+  .ov-title h1 { font: 800 58px/1.08 Inter, sans-serif; margin: 14px 0 10px; letter-spacing: -0.02em; }
+  .ov-title p { font: 500 24px/1.45 Inter, sans-serif; color: #d6e6f3; margin: 8px 0; max-width: 900px; }
+  .ov-title .o { color: #ffd0b5; font-weight: 700; }
+  .ov-sum { background: #f7f9fc; padding-top: 30px; }
+  .ov-sum h2 { font: 800 38px Inter, sans-serif; color: #16202e; margin: 0 0 18px; }
+  .ov-sum .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .ov-sum .box { background: #fff; border: 1px solid #e3e7ee; border-radius: 16px; padding: 20px 24px; }
+  .ov-sum .box h3 { font: 700 15px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #1f5f8b; margin: 0 0 10px; }
+  .ov-sum .box p { font: 500 19px/1.5 Inter, sans-serif; color: #4a5668; margin: 0 0 6px; }
+  .ov-sum .eq { font: 800 30px Inter, sans-serif; color: #16202e; margin: 4px 0 10px; }
+  .ov-sum .row { display: flex; align-items: center; gap: 10px; font: 600 17px Inter, sans-serif; color: #16202e; margin: 7px 0; }
+  .ov-sum .bar { height: 18px; border-radius: 9px; }
+  .ov-end { background: #0f3550; color: #fff; align-items: flex-start; }
+  .ov-end h2 { font: 800 44px Inter, sans-serif; margin: 0 0 18px; }
+  .ov-end p { font: 500 22px/1.6 Inter, sans-serif; color: #d6e6f3; margin: 4px 0; }
+  .ov-end code { background: rgba(255,255,255,.12); padding: 2px 8px; border-radius: 6px; font-size: 20px; }
+  .ctl { text-align: center; padding: 10px; }
+  .ctl button { font: 600 14px Inter, sans-serif; padding: 8px 16px; border-radius: 8px; border: 0; background: #1f5f8b; color: #fff; cursor: pointer; margin: 0 4px; }
+  .ctl input { width: 420px; vertical-align: middle; }
+  body.capture .ctl { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap"></div>
+<div class="ctl"><button id="play">Pause</button><button id="restart">Restart</button> <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"></div>
+<script>
+/* ------------------------------------------------------------------ data */
+const TX = [
+  { id: "T1", time: "10:05", amt: "$120.00", br: "A" },
+  { id: "T2", time: "09:12", amt: "$45.50",  br: "B" },
+  { id: "T3", time: "11:30", amt: "$300.00", br: "A" },
+  { id: "T4", time: "08:47", amt: "$12.99",  br: "C" },
+  { id: "T5", time: "11:30", amt: "$75.00",  br: "B" },
+  { id: "T6", time: "09:58", amt: "$860.00", br: "C" },
+  { id: "T7", time: "08:15", amt: "$230.40", br: "A" },
+  { id: "T8", time: "10:42", amt: "$19.90",  br: "B" },
+];
+const W = 1280, CW = 120, GAP = 10, LEVEL_Y = [104, 214, 324, 434];
+function slotX(level, i) {
+  const g = 8 >> level, gg = level === 0 ? 0 : 22;
+  const width = 8 * CW + 7 * GAP + (8 / g - 1) * gg;
+  return (W - width) / 2 + i * (CW + GAP) + Math.floor(i / g) * gg;
+}
+/* ------------------------------------------------------------ keyframes */
+const K = [];                 // {dur, phase, title, cap, icon, cards:{id:{x,y,o,cls}}, ptrs:[], overlay, counters}
+let cards = {}; let counters = { cmp: 0, inv: 0 };
+const snap = () => JSON.parse(JSON.stringify(cards));
+function key(dur, o) { K.push(Object.assign({ dur, cards: snap(), ptrs: [], counters: { ...counters }, brackets: 0 }, o)); }
+
+// title + problem
+TX.forEach((t, i) => cards[t.id] = { x: slotX(0, i), y: LEVEL_Y[0], o: 0, cls: "" });
+key(5.5, { overlay: "title" });
+TX.forEach(t => cards[t.id].o = 1);
+key(6.5, { phase: "Problem", title: "8 transactions arrived out of order", icon: "?",
+  cap: "Branches A, B and C send transactions as they arrive. To reconcile the day, the ledger needs them in <b>time order</b>, and two at <b>11:30</b> must stay in arrival order (T3 before T5)." });
+TX.forEach(t => { if (t.time === "11:30") cards[t.id].cls = "tie"; });
+key(4.5, { phase: "Problem", title: "Plan: divide and conquer (CLRS 2.3)", icon: "1",
+  cap: "<b>Divide</b> the list in half, <b>conquer</b> each half by sorting it the same way, then <b>combine</b> the two sorted halves by merging them." });
+// divide
+let order = TX.map(t => t.id);
+const capsDiv = ["Split 8 into two halves of 4: the midpoint q = ⌊(p + r)/2⌋.",
+                 "Split each half again: four groups of 2.",
+                 "Split until each group holds one transaction. One item is already sorted. Depth = log₂8 = 3 levels."];
+for (let L = 1; L <= 3; L++) {
+  order.forEach((id, i) => cards[id] = { ...cards[id], x: slotX(L, i), y: LEVEL_Y[L] });
+  key(3.6, { phase: "Divide", title: "Divide: split in half, recursively", icon: "÷", cap: capsDiv[L - 1], brackets: L });
+}
+// conquer & combine, faithful to CLRS MERGE (take left on ties)
+let blocks = order.map(id => [id]);           // current sorted blocks at the bottom level
+for (let L = 3; L >= 1; L--) {
+  const up = L - 1, next = [];
+  key(2.6, { phase: "Conquer & combine", title: `Merge pairs of sorted groups → level ${up}`, icon: "⇅", brackets: L,
+    cap: L === 3 ? "Now merge back up. Each merge compares only the <b>front</b> card of each group and moves the earlier one down the line."
+                 : `Merge the sorted groups of ${blocks[0].length} into sorted groups of ${blocks[0].length * 2}.` });
+  for (let b = 0; b < blocks.length; b += 2) {
+    const left = blocks[b], right = blocks[b + 1], out = [], start = b * left.length;
+    let i = 0, j = 0;
+    while (i < left.length || j < right.length) {
+      let take, cap, ptrs = [];
+      if (i < left.length && j < right.length) {
+        const a = TX.find(t => t.id === left[i]), c = TX.find(t => t.id === right[j]);
+        counters.cmp++;
+        ptrs = [left[i], right[j]];
+        cards[left[i]].cls = cards[left[i]].cls.replace(/\b(cmp|take)\b/g, "") + " cmp";
+        cards[right[j]].cls = cards[right[j]].cls.replace(/\b(cmp|take)\b/g, "") + " cmp";
+        if (a.time <= c.time) {
+          take = left[i++];
+          cap = a.time === c.time ? `Tie: ${a.time} = ${c.time}. Take the <b>left</b> one (${a.id}) first, so arrival order is kept. This is why merge sort is <b>stable</b>.`
+                                  : `Compare fronts: <b>${a.time}</b> vs ${c.time}. ${a.time} is earlier, so ${a.id} goes next.`;
+        } else {
+          take = right[j++];
+          counters.inv += left.length - i;
+          cap = `Compare fronts: ${a.time} vs <b>${c.time}</b>. ${c.id} is earlier, so it jumps ahead of ${left.length - i + 0} waiting card${left.length - i === 1 ? "" : "s"} on the left.`;
+        }
+      } else {
+        take = i < left.length ? left[i++] : right[j++];
+        cap = "One group is empty: copy the rest across with no more comparisons.";
+      }
+      ptrs.forEach(p => { if (p !== take) cards[p].cls = cards[p].cls.replace(/\bcmp\b/g, ""); });
+      cards[take] = { ...cards[take], x: slotX(up, start + out.length), y: LEVEL_Y[up],
+                      cls: (cards[take].cls.replace(/\b(cmp|take|done)\b/g, "") + (up === 0 ? " done" : " take")).trim() };
+      out.push(take);
+      const fast = ptrs.length === 0 || L === 3;
+      key(fast ? 1.5 : 2.0, { phase: "Conquer & combine", title: `Merge into level ${up}`, icon: "⇅", cap, ptrs, brackets: L });
+    }
+    out.forEach(id => { if (up !== 0) cards[id].cls = cards[id].cls.replace(/\btake\b/g, ""); });
+    next.push(out);
+  }
+  blocks = next;
+}
+Object.keys(cards).forEach(id => cards[id].cls = (cards[id].cls.replace(/\b(cmp|take)\b/g, "") + " done").replace(/\s+/g, " ").trim());
+key(5.5, { phase: "Done", title: "Ledger in time order", icon: "✓",
+  cap: `Sorted with <b>${counters.cmp} comparisons</b>. The feed had <b>${counters.inv} out-of-order pairs</b> (inversions), counted for free during the merges. T3 still comes before T5.` });
+key(9.5, { overlay: "summary" });
+key(7.5, { overlay: "end" });
+const TOTAL = K.reduce((s, k) => s + k.dur, 0);
+let acc = 0; K.forEach(k => { k.start = acc; acc += k.dur; });
+
+/* -------------------------------------------------------------- render */
+const wrap = document.getElementById("wrap");
+const icon = '<svg viewBox="0 0 28 20"><rect x="1" y="1" width="26" height="18" rx="3" fill="#1f5f8b"/><rect x="1" y="5" width="26" height="4" fill="#0f3550"/><rect x="4" y="12" width="8" height="3" rx="1" fill="#9ccbf0"/></svg>';
+const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+function overlayHTML(name) {
+  if (name === "title") return `<div class="overlay ov-title"><div class="k">CLRS 4th ed. · Chapter 2.3 · Divide and conquer</div>
+    <h1>Merge Sort</h1><p>Real-world problem: a bank receives the day's card transactions <span class="o">out of order</span> from three branches.
+    Put them in time order for reconciliation, keeping ties in arrival order.</p><p style="font-size:18px;color:#9ccbf0;margin-top:26px">Abrar Hayat Nadim · github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION</p></div>`;
+  if (name === "summary") return `<div class="overlay ov-sum"><h2>Why divide and conquer pays off</h2><div class="grid">
+    <div class="box"><h3>Running time</h3><div class="eq">T(n) = 2T(n/2) + Θ(n) = Θ(n lg n)</div>
+      <p>Each of the lg n levels does Θ(n) work merging. Worst, average and best cases are all Θ(n lg n).</p>
+      <p>Extra memory: Θ(n) for the copies L and R. Stable: yes.</p></div>
+    <div class="box"><h3>At bank scale: 1 million transactions</h3>
+      <div class="row"><span style="width:150px">Merge sort</span><div class="bar" style="width:6px;background:#2f6b4f"></div><span>≈ 20 million comparisons</span></div>
+      <div class="row"><span style="width:150px">Insertion sort</span><div class="bar" style="width:190px;background:#f47230"></div><span style="white-space:nowrap">≈ 250 billion</span></div>
+      <p style="font-size:15px;margin-top:10px">Estimates: n lg n ≈ 2×10⁷ for merge sort vs about n²/4 ≈ 2.5×10¹¹ for insertion sort on random input (bar not to scale).</p></div>
+    <div class="box" style="grid-column: span 2"><h3>Where it is used</h3><p>Database ORDER BY on data larger than memory (external merge sort), merging sorted logs and ledgers from many sources, Python's and Java's built-in object sorts (TimSort, a merge-sort hybrid), and counting inversions to measure how out of order a feed is.</p></div>
+    </div></div>`;
+  if (name === "end") return `<div class="overlay ov-end"><h2>Try it yourself</h2>
+    <p>Python: <code>python merge_sort.py</code> &nbsp; Java: <code>javac MergeSort.java && java MergeSort</code></p>
+    <p>Both print the ledger, 17 comparisons and 15 inversions, with tests.</p>
+    <p style="margin-top:26px">github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION</p>
+    <p style="color:#9ccbf0">Next in the series: every algorithm in CLRS, each with a real-world problem.</p></div>`;
+  return "";
+}
+function frameAt(t) {
+  t = Math.max(0, Math.min(TOTAL - 1e-6, t));
+  let i = K.findIndex(k => t >= k.start && t < k.start + k.dur); if (i < 0) i = K.length - 1;
+  const k = K[i], prev = K[Math.max(0, i - 1)];
+  const p = ease(Math.min(1, (t - k.start) / Math.min(0.9, k.dur * 0.5)));
+  let h = "";
+  if (k.overlay) {
+    const fade = Math.min(1, (t - k.start) / 0.5);
+    return `<div style="opacity:${fade}">${overlayHTML(k.overlay)}</div>`;
+  }
+  h += `<div class="hdr"><span class="phase ${/Conquer/.test(k.phase) ? "conquer" : k.phase === "Done" ? "done" : ""}">${k.phase}</span>
+        <span class="htitle">${k.title}</span><span class="counter">comparisons <b>${k.counters.cmp}</b> &nbsp; inversions <b>${k.counters.inv}</b></span></div>`;
+  for (let L = 0; L <= 3; L++) {
+    const vis = L <= Math.max(k.brackets || 0, 0) ? 1 : 0;
+    if (L > 0 && vis) h += `<div class="lvl" style="top:${LEVEL_Y[L] + 28}px">L${L}</div>`;
+  }
+  TX.forEach(tx => {
+    const a = prev.cards[tx.id], b = k.cards[tx.id];
+    const x = a.x + (b.x - a.x) * p, y = a.y + (b.y - a.y) * p, o = a.o + (b.o - a.o) * p;
+    if (o <= 0.001) return;
+    h += `<div class="card ${b.cls}" style="left:${x}px;top:${y}px;opacity:${o}">${icon}<div class="t">${tx.time}</div><div class="m">${tx.amt} · ${tx.br}</div><div class="id">${tx.id}</div></div>`;
+  });
+  (k.ptrs || []).forEach((id, n) => {
+    const a = prev.cards[id], b = k.cards[id], c = { x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p };
+    h += `<div class="ptr" style="left:${c.x + CW / 2 - 10}px;top:${c.y - 18}px"></div>`;
+    h += `<div class="ptrl" style="left:${c.x + CW / 2 - 40}px;top:${c.y - 34}px">${n === 0 ? "left front" : "right front"}</div>`;
+  });
+  h += `<div class="cap"><span class="ic">${k.icon || ""}</span><span>${k.cap || ""}</span></div>`;
+  return h;
+}
+window.TOTAL = TOTAL;
+window.render = t => { wrap.innerHTML = frameAt(t); };
+
+/* ------------------------------------------------------------ playback */
+let playing = !/capture/.test(location.search), t0 = performance.now(), pausedAt = 0;
+const seek = document.getElementById("seek"), btn = document.getElementById("play");
+if (!playing) document.body.classList.add("capture");
+function now() { return playing ? (performance.now() - t0) / 1000 : pausedAt; }
+function loop() { if (!playing) return; let t = now(); if (t >= TOTAL) { t0 = performance.now(); t = 0; } render(t); seek.value = 1000 * t / TOTAL; requestAnimationFrame(loop); }
+btn.onclick = () => { if (playing) { pausedAt = now(); playing = false; btn.textContent = "Play"; } else { t0 = performance.now() - pausedAt * 1000; playing = true; btn.textContent = "Pause"; loop(); } };
+document.getElementById("restart").onclick = () => { t0 = performance.now(); pausedAt = 0; if (!playing) { playing = true; btn.textContent = "Pause"; } loop(); };
+seek.oninput = () => { pausedAt = seek.value / 1000 * TOTAL; t0 = performance.now() - pausedAt * 1000; render(pausedAt); };
+function fit() { const s = Math.min(1, innerWidth / 1280); wrap.style.transform = `scale(${s})`; wrap.parentElement.style.height = ""; document.body.style.height = (720 * s + 60) + "px"; wrap.style.marginLeft = innerWidth > 1280 ? "auto" : "0"; }
+if (playing) { addEventListener("resize", fit); fit(); }
+render(0); loop();
+</script>
+</body>
+</html>
