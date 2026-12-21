@@ -83,6 +83,12 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 | [Edmonds-Karp algorithm](algorithms/ch24_edmonds_karp) (§24.2) | Maximum replication throughput between data centres | [Python](algorithms/ch24_edmonds_karp/python/edmonds_karp.py) · [Java](algorithms/ch24_edmonds_karp/java/EdmondsKarp.java) | [MP4](algorithms/ch24_edmonds_karp/video/edmonds_karp.mp4) |
 | [Maximum bipartite matching via flow](algorithms/ch24_bipartite_matching_flow) (§24.3) | Assigning delivery drivers to orders | [Python](algorithms/ch24_bipartite_matching_flow/python/bipartite_matching_flow.py) · [Java](algorithms/ch24_bipartite_matching_flow/java/BipartiteMatchingFlow.java) | [MP4](algorithms/ch24_bipartite_matching_flow/video/bipartite_matching_flow.mp4) |
 | [Hopcroft-Karp algorithm](algorithms/ch25_hopcroft_karp) (§25.1) | Placing students in project slots | [Python](algorithms/ch25_hopcroft_karp/python/hopcroft_karp.py) · [Java](algorithms/ch25_hopcroft_karp/java/HopcroftKarp.java) | [MP4](algorithms/ch25_hopcroft_karp/video/hopcroft_karp.mp4) |
+| [Euclid's algorithm](algorithms/ch31_euclid) (§31.2) | When do all payment cycles line up? | [Python](algorithms/ch31_euclid/python/euclid.py) · [Java](algorithms/ch31_euclid/java/Euclid.java) | [MP4](algorithms/ch31_euclid/video/euclid.mp4) |
+| [Extended Euclid](algorithms/ch31_extended_euclid) (§31.2) | Private exponent of a toy RSA key | [Python](algorithms/ch31_extended_euclid/python/extended_euclid.py) · [Java](algorithms/ch31_extended_euclid/java/ExtendedEuclid.java) | [MP4](algorithms/ch31_extended_euclid/video/extended_euclid.mp4) |
+| [Modular linear equation solver](algorithms/ch31_modular_linear_equations) (§31.4) | Fee reconciliation and calendar questions | [Python](algorithms/ch31_modular_linear_equations/python/modular_linear_equations.py) · [Java](algorithms/ch31_modular_linear_equations/java/ModularLinearEquations.java) | [MP4](algorithms/ch31_modular_linear_equations/video/modular_linear_equations.mp4) |
+| [Modular exponentiation](algorithms/ch31_modular_exponentiation) (§31.6) | Decrypting an RSA message | [Python](algorithms/ch31_modular_exponentiation/python/modular_exponentiation.py) · [Java](algorithms/ch31_modular_exponentiation/java/ModularExponentiation.java) | [MP4](algorithms/ch31_modular_exponentiation/video/modular_exponentiation.mp4) |
+| [RSA public-key cryptosystem](algorithms/ch31_rsa) (§31.7) | Encrypt a payment instruction, sign an app update | [Python](algorithms/ch31_rsa/python/rsa.py) · [Java](algorithms/ch31_rsa/java/RSA.java) | [MP4](algorithms/ch31_rsa/video/rsa.mp4) |
+| [Miller-Rabin primality test](algorithms/ch31_miller_rabin) (§31.8) | Screening candidates for cryptographic keys | [Python](algorithms/ch31_miller_rabin/python/miller_rabin.py) · [Java](algorithms/ch31_miller_rabin/java/MillerRabin.java) | [MP4](algorithms/ch31_miller_rabin/video/miller_rabin.mp4) |
 <!-- DONE END -->
 
 ## Repository layout
@@ -180,12 +186,12 @@ algorithms/chNN_<name>/
 | 74 | 28 | Matrix inversion via LUP | numerical; matrices | Invert a covariance matrix for portfolio optimisation. | ⏳ | ⏳ | ⏳ |
 | 75 | 28 | Least-squares approximation | numerical; regression | Fit a trend line to monthly sales or a yield curve to bond prices. | ⏳ | ⏳ | ⏳ |
 | 76 | 30 | Fast Fourier transform | divide-and-conquer; signal processing | Audio equalisers, image compression and fast multiplication of very large numbers. | ⏳ | ⏳ | ⏳ |
-| 77 | 31 | Euclid's algorithm | number theory | Simplify fractions; find a common cycle length for recurring payments. | ⏳ | ⏳ | ⏳ |
-| 78 | 31 | Extended Euclid | number theory | Compute modular inverses for RSA keys. | ⏳ | ⏳ | ⏳ |
-| 79 | 31 | Modular linear equation solver | number theory | Solve check-digit and calendar problems (e.g. which weekday a date falls on). | ⏳ | ⏳ | ⏳ |
-| 80 | 31 | Modular exponentiation | number theory; repeated squaring | The core operation behind HTTPS encryption and digital signatures. | ⏳ | ⏳ | ⏳ |
-| 81 | 31 | RSA public-key cryptosystem | number theory; cryptography | Encrypt and sign messages, e.g. software-update signatures. | ⏳ | ⏳ | ⏳ |
-| 82 | 31 | Miller-Rabin primality test | number theory; randomized | Generate large primes for cryptographic keys. | ⏳ | ⏳ | ⏳ |
+| 77 | 31 | [Euclid's algorithm](algorithms/ch31_euclid) | number theory | Simplify fractions; find a common cycle length for recurring payments. | ✅ | ✅ | ✅ |
+| 78 | 31 | [Extended Euclid](algorithms/ch31_extended_euclid) | number theory | Compute modular inverses for RSA keys. | ✅ | ✅ | ✅ |
+| 79 | 31 | [Modular linear equation solver](algorithms/ch31_modular_linear_equations) | number theory | Solve check-digit and calendar problems (e.g. which weekday a date falls on). | ✅ | ✅ | ✅ |
+| 80 | 31 | [Modular exponentiation](algorithms/ch31_modular_exponentiation) | number theory; repeated squaring | The core operation behind HTTPS encryption and digital signatures. | ✅ | ✅ | ✅ |
+| 81 | 31 | [RSA public-key cryptosystem](algorithms/ch31_rsa) | number theory; cryptography | Encrypt and sign messages, e.g. software-update signatures. | ✅ | ✅ | ✅ |
+| 82 | 31 | [Miller-Rabin primality test](algorithms/ch31_miller_rabin) | number theory; randomized | Generate large primes for cryptographic keys. | ✅ | ✅ | ✅ |
 | 83 | 32 | Naive string matching | strings | Find a keyword in a short document. | ⏳ | ⏳ | ⏳ |
 | 84 | 32 | Rabin-Karp | strings; hashing | Plagiarism detection: search for many phrases at once. | ⏳ | ⏳ | ⏳ |
 | 85 | 32 | Finite-automaton matching | strings; automata | Network intrusion detection scanning packet streams for a signature. | ⏳ | ⏳ | ⏳ |

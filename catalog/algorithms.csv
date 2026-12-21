@@ -75,12 +75,12 @@ id,chapter,chapter_title,algorithm,procedures,tags,real_world_problem,python,jav
 74,28,Matrix Operations,Matrix inversion via LUP,inversion using LUP-SOLVE,numerical; matrices,Invert a covariance matrix for portfolio optimisation.,planned,planned,planned,
 75,28,Matrix Operations,Least-squares approximation,normal equations / pseudoinverse,numerical; regression,Fit a trend line to monthly sales or a yield curve to bond prices.,planned,planned,planned,
 76,30,Polynomials and the FFT,Fast Fourier transform,RECURSIVE-FFT,divide-and-conquer; signal processing,"Audio equalisers, image compression and fast multiplication of very large numbers.",planned,planned,planned,
-77,31,Number-Theoretic Algorithms,Euclid's algorithm,EUCLID,number theory,Simplify fractions; find a common cycle length for recurring payments.,planned,planned,planned,
-78,31,Number-Theoretic Algorithms,Extended Euclid,EXTENDED-EUCLID,number theory,Compute modular inverses for RSA keys.,planned,planned,planned,
-79,31,Number-Theoretic Algorithms,Modular linear equation solver,MODULAR-LINEAR-EQUATION-SOLVER,number theory,Solve check-digit and calendar problems (e.g. which weekday a date falls on).,planned,planned,planned,
-80,31,Number-Theoretic Algorithms,Modular exponentiation,MODULAR-EXPONENTIATION,number theory; repeated squaring,The core operation behind HTTPS encryption and digital signatures.,planned,planned,planned,
-81,31,Number-Theoretic Algorithms,RSA public-key cryptosystem,"key generation, encryption, decryption",number theory; cryptography,"Encrypt and sign messages, e.g. software-update signatures.",planned,planned,planned,
-82,31,Number-Theoretic Algorithms,Miller-Rabin primality test,"WITNESS, MILLER-RABIN",number theory; randomized,Generate large primes for cryptographic keys.,planned,planned,planned,
+77,31,Number-Theoretic Algorithms,Euclid's algorithm,EUCLID,number theory,Simplify fractions; find a common cycle length for recurring payments.,done,done,done,algorithms/ch31_euclid
+78,31,Number-Theoretic Algorithms,Extended Euclid,EXTENDED-EUCLID,number theory,Compute modular inverses for RSA keys.,done,done,done,algorithms/ch31_extended_euclid
+79,31,Number-Theoretic Algorithms,Modular linear equation solver,MODULAR-LINEAR-EQUATION-SOLVER,number theory,Solve check-digit and calendar problems (e.g. which weekday a date falls on).,done,done,done,algorithms/ch31_modular_linear_equations
+80,31,Number-Theoretic Algorithms,Modular exponentiation,MODULAR-EXPONENTIATION,number theory; repeated squaring,The core operation behind HTTPS encryption and digital signatures.,done,done,done,algorithms/ch31_modular_exponentiation
+81,31,Number-Theoretic Algorithms,RSA public-key cryptosystem,"key generation, encryption, decryption",number theory; cryptography,"Encrypt and sign messages, e.g. software-update signatures.",done,done,done,algorithms/ch31_rsa
+82,31,Number-Theoretic Algorithms,Miller-Rabin primality test,"WITNESS, MILLER-RABIN",number theory; randomized,Generate large primes for cryptographic keys.,done,done,done,algorithms/ch31_miller_rabin
 83,32,String Matching,Naive string matching,NAIVE-STRING-MATCHER,strings,Find a keyword in a short document.,planned,planned,planned,
 84,32,String Matching,Rabin-Karp,RABIN-KARP-MATCHER,strings; hashing,Plagiarism detection: search for many phrases at once.,planned,planned,planned,
 85,32,String Matching,Finite-automaton matching,"FINITE-AUTOMATON-MATCHER, COMPUTE-TRANSITION-FUNCTION",strings; automata,Network intrusion detection scanning packet streams for a signature.,planned,planned,planned,

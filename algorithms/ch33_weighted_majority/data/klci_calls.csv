@@ -1,0 +1,16 @@
+day,actual,QUANT,BANK_A,BANK_B,BANK_C
+1,U,U,U,U,D
+2,D,D,U,U,U
+3,D,D,U,U,U
+4,U,D,U,U,U
+5,U,U,D,D,D
+6,D,D,U,D,U
+7,U,U,U,U,U
+8,D,D,U,U,U
+9,D,D,D,D,U
+10,U,U,D,U,U
+11,U,U,U,U,D
+12,D,D,D,U,D
+13,U,U,U,D,U
+14,D,D,D,D,D
+15,U,U,U,D,U
