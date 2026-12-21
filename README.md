@@ -40,6 +40,12 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 | [Rooted trees (left-child, right-sibling)](algorithms/ch10_rooted_trees) (§10.3) | An org chart with any number of reports | [Python](algorithms/ch10_rooted_trees/python/rooted_trees.py) · [Java](algorithms/ch10_rooted_trees/java/OrgChart.java) | [MP4](algorithms/ch10_rooted_trees/video/rooted_trees.mp4) |
 | [Direct-address table](algorithms/ch11_direct_address) (§11.1) | Bus seat bookings by seat number | [Python](algorithms/ch11_direct_address/python/direct_address.py) · [Java](algorithms/ch11_direct_address/java/DirectAddress.java) | [MP4](algorithms/ch11_direct_address/video/direct_address.mp4) |
 | [Hashing with chaining](algorithms/ch11_chaining) (§11.2) | Customer lookup by email | [Python](algorithms/ch11_chaining/python/chaining.py) · [Java](algorithms/ch11_chaining/java/Chaining.java) | [MP4](algorithms/ch11_chaining/video/chaining.mp4) |
+| [Hash functions: division, multiplication, universal](algorithms/ch11_hash_functions) (§11.3) | Spreading accounts across database shards | [Python](algorithms/ch11_hash_functions/python/hash_functions.py) · [Java](algorithms/ch11_hash_functions/java/HashFunctions.java) | [MP4](algorithms/ch11_hash_functions/video/hash_functions.mp4) |
+| [Open addressing (double hashing)](algorithms/ch11_open_addressing) (§11.4) | A compiler's symbol table | [Python](algorithms/ch11_open_addressing/python/open_addressing.py) · [Java](algorithms/ch11_open_addressing/java/OpenAddressing.java) | [MP4](algorithms/ch11_open_addressing/video/open_addressing.mp4) |
+| [Binary search tree](algorithms/ch12_bst) (§12.2–12.3) | An FX desk's rate board by currency code | [Python](algorithms/ch12_bst/python/bst.py) · [Java](algorithms/ch12_bst/java/BinarySearchTree.java) | [MP4](algorithms/ch12_bst/video/bst.mp4) |
+| [Inorder tree walk](algorithms/ch12_inorder_walk) (§12.1) | End-of-day account report in account order | [Python](algorithms/ch12_inorder_walk/python/inorder_walk.py) · [Java](algorithms/ch12_inorder_walk/java/InorderTreeWalk.java) | [MP4](algorithms/ch12_inorder_walk/video/inorder_walk.mp4) |
+| [Red-black tree](algorithms/ch13_red_black_tree) (§13.1–13.4) | Order book price levels that stay balanced | [Python](algorithms/ch13_red_black_tree/python/red_black_tree.py) · [Java](algorithms/ch13_red_black_tree/java/RedBlackTree.java) | [MP4](algorithms/ch13_red_black_tree/video/red_black_tree.mp4) |
+| [Order-statistic tree](algorithms/ch17_order_statistic_tree) (§17.1) | A live trading-challenge leaderboard | [Python](algorithms/ch17_order_statistic_tree/python/order_statistic_tree.py) · [Java](algorithms/ch17_order_statistic_tree/java/OrderStatisticTree.java) | [MP4](algorithms/ch17_order_statistic_tree/video/order_statistic_tree.mp4) |
 <!-- DONE END -->
 
 ## Repository layout
@@ -85,12 +91,12 @@ algorithms/chNN_<name>/
 | 22 | 10 | [Rooted trees (left-child, right-sibling)](algorithms/ch10_rooted_trees) | data structure; trees | Represent an organisation chart or a file system with any number of children per node. | ✅ | ✅ | ✅ |
 | 23 | 11 | [Direct-address table](algorithms/ch11_direct_address) | data structure; hashing | Look up seat bookings by seat number in a small theatre. | ✅ | ✅ | ✅ |
 | 24 | 11 | [Hashing with chaining](algorithms/ch11_chaining) | data structure; hashing | Look up customer records by email address in constant expected time. | ✅ | ✅ | ✅ |
-| 25 | 11 | Hash functions (division, multiplication, universal) | hashing; randomized | Spread user IDs evenly across database shards and resist adversarial keys. | ⏳ | ⏳ | ⏳ |
-| 26 | 11 | Open addressing | data structure; hashing | Memory-compact symbol tables inside compilers. | ⏳ | ⏳ | ⏳ |
+| 25 | 11 | [Hash functions (division, multiplication, universal)](algorithms/ch11_hash_functions) | hashing; randomized | Spread user IDs evenly across database shards and resist adversarial keys. | ✅ | ✅ | ✅ |
+| 26 | 11 | [Open addressing](algorithms/ch11_open_addressing) | data structure; hashing | Memory-compact symbol tables inside compilers. | ✅ | ✅ | ✅ |
 | 27 | 11 | Linear probing | data structure; hashing | Cache-friendly hash maps in high-throughput systems (e.g. in-memory key-value stores). | ⏳ | ⏳ | ⏳ |
-| 28 | 12 | Binary search tree | data structure; trees | Keep a dictionary of words in sorted order with search, insert and delete. | ⏳ | ⏳ | ⏳ |
-| 29 | 12 | Inorder tree walk | trees; traversal | Print all accounts in sorted order of account number from a BST index. | ⏳ | ⏳ | ⏳ |
-| 30 | 13 | Red-black tree | data structure; balanced trees | An order book keeping buy and sell orders sorted by price with O(lg n) updates (as in Java's TreeMap). | ⏳ | ⏳ | ⏳ |
+| 28 | 12 | [Binary search tree](algorithms/ch12_bst) | data structure; trees | Keep a dictionary of words in sorted order with search, insert and delete. | ✅ | ✅ | ✅ |
+| 29 | 12 | [Inorder tree walk](algorithms/ch12_inorder_walk) | trees; traversal | Print all accounts in sorted order of account number from a BST index. | ✅ | ✅ | ✅ |
+| 30 | 13 | [Red-black tree](algorithms/ch13_red_black_tree) | data structure; balanced trees | An order book keeping buy and sell orders sorted by price with O(lg n) updates (as in Java's TreeMap). | ✅ | ✅ | ✅ |
 | 31 | 14 | Rod cutting | dynamic programming | Cut steel bars, timber or fabric into lengths that maximise revenue. | ⏳ | ⏳ | ⏳ |
 | 32 | 14 | Matrix-chain multiplication | dynamic programming; matrices | Choose the cheapest order to multiply a chain of matrices in a graphics or ML pipeline; query-plan join ordering is a close cousin. | ⏳ | ⏳ | ⏳ |
 | 33 | 14 | Longest common subsequence | dynamic programming; strings | Diff two versions of a contract or source file; compare DNA sequences. | ⏳ | ⏳ | ⏳ |
@@ -102,7 +108,7 @@ algorithms/chNN_<name>/
 | 39 | 16 | Multipop stack | amortized analysis | Cancel the last k orders in a trading session; show the average cost is still O(1). | ⏳ | ⏳ | ⏳ |
 | 40 | 16 | Binary counter | amortized analysis | Version counters and odometers: why incrementing is O(1) on average. | ⏳ | ⏳ | ⏳ |
 | 41 | 16 | Dynamic tables (doubling and halving) | amortized analysis; data structure | Growable arrays such as Python lists and Java ArrayList. | ⏳ | ⏳ | ⏳ |
-| 42 | 17 | Order-statistic tree | data structure; augmented trees | Live leaderboard: a player's rank, or who is k-th, after every score update. | ⏳ | ⏳ | ⏳ |
+| 42 | 17 | [Order-statistic tree](algorithms/ch17_order_statistic_tree) | data structure; augmented trees | Live leaderboard: a player's rank, or who is k-th, after every score update. | ✅ | ✅ | ✅ |
 | 43 | 17 | Interval tree | data structure; augmented trees | Find meetings or hotel bookings that overlap a requested time slot. | ⏳ | ⏳ | ⏳ |
 | 44 | 18 | B-tree | data structure; external memory | Database and file-system indexes on disk (MySQL InnoDB, NTFS, many others use B-tree variants). | ⏳ | ⏳ | ⏳ |
 | 45 | 19 | Disjoint-set forest (union by rank, path compression) | data structure; union-find | Merge duplicate customer records that share an email or phone number (entity resolution). | ⏳ | ⏳ | ⏳ |
