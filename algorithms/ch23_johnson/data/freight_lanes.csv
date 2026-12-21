@@ -1,0 +1,10 @@
+from,to,cost
+PEN,IPH,4
+IPH,KL,3
+KL,JB,6
+JB,KTN,5
+KTN,KL,-2
+IPH,KTN,7
+KL,IPH,-1
+PEN,KL,8
+JB,KL,-3

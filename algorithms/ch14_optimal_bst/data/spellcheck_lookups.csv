@@ -1,0 +1,12 @@
+kind,label,per_100_lookups,example
+miss,d0,4,atm
+key,bank,12,
+miss,d1,8,bill
+key,card,20,
+miss,d2,6,debit
+key,fee,6,
+miss,d3,5,interest
+key,loan,18,
+miss,d4,7,pin
+key,rate,9,
+miss,d5,5,swift

@@ -1,0 +1,11 @@
+from,to,days,task
+S,R,5,Gather requirements
+R,B,12,Build backend API
+R,U,8,Design and build app UI
+S,A,20,Regulator approval
+B,I,4,Integrate backend
+U,I,3,Integrate app UI
+I,A,6,Security penetration test
+I,L,5,User acceptance testing
+U,L,7,App-store listing and marketing
+A,L,2,Go-live preparation

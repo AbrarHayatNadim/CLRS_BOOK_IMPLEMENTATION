@@ -1,0 +1,8 @@
+symbol,status,count
+A,approved,52
+D,declined,14
+P,pending,9
+R,reversed,6
+T,timeout,11
+F,fraud hold,5
+C,chargeback,3

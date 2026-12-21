@@ -1,0 +1,9 @@
+x,y,b,rule
+L,I,-30,Interest accrual starts at least 30 min after ledger close
+I,R,-20,Reconciliation starts at least 20 min after interest accrual
+R,L,60,Reconciliation starts within 60 min of ledger close
+R,G,-40,Regulatory report starts at least 40 min after reconciliation
+G,L,120,Regulatory report starts within 120 min of ledger close
+L,B,-15,Backup starts at least 15 min after ledger close
+B,I,10,Backup starts at most 10 min after interest accrual
+B,G,-30,Backup starts at least 30 min before the regulatory report

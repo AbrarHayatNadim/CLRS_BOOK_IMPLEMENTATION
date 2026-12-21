@@ -1,0 +1,11 @@
+from,to,minutes
+SA,SJ,12
+SA,PC,20
+SJ,PJ,10
+SJ,PC,15
+PJ,PC,14
+PJ,BS,9
+PJ,KLC,18
+BS,KLC,8
+PC,CH,33
+KLC,CH,12
