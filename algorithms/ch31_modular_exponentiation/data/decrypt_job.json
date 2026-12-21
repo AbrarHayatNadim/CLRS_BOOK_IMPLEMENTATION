@@ -1,0 +1,7 @@
+{
+  "note": "Textbook-sized RSA key (p = 61, q = 53): insecure, for illustration only.",
+  "n": 3233,
+  "e": 17,
+  "d": 2753,
+  "ciphertext": 2790
+}

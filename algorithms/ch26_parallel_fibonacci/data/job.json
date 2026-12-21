@@ -1,0 +1,7 @@
+{
+  "note": "Illustrative capacity-planning job: P-FIB is the fork-join benchmark workload",
+  "demo_n": 4,
+  "demo_processors": 2,
+  "bench_n": 20,
+  "processors": [1, 2, 4, 8, 16, 64, 256, 1024]
+}

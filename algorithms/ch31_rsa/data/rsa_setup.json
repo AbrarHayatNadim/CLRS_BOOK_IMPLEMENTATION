@@ -1,0 +1,10 @@
+{
+  "note": "Toy key sizes for teaching only: insecure. Real RSA uses 2048+ bit moduli and padding (OAEP for encryption, PSS for signatures).",
+  "seed": 31,
+  "prime_min": 1000,
+  "prime_max": 4000,
+  "e": 65537,
+  "miller_rabin_rounds": 20,
+  "message": "PAY RM2500",
+  "update_file": "app_update_manifest.txt"
+}

@@ -1,0 +1,15 @@
+{
+  "note": "Illustrative annual covariances in %^2 and model-portfolio weights in % (not investment advice)",
+  "assets": ["MY equity", "Global equity", "Bonds", "Gold"],
+  "short": ["MYEQ", "GLEQ", "BOND", "GOLD"],
+  "covariance": [[324, 162, 9, 13],
+                 [162, 225, 15, 21],
+                 [9, 15, 25, 21],
+                 [13, 21, 21, 196]],
+  "portfolios": ["Cautious", "Balanced", "Growth", "Equal"],
+  "weights": [[10, 30, 50, 25],
+              [10, 20, 30, 25],
+              [70, 40, 10, 25],
+              [10, 10, 10, 25]],
+  "scaling_sizes": [4, 16, 64, 256, 1024, 4096]
+}

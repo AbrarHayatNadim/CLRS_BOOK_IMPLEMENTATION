@@ -1,0 +1,6 @@
+package: com.example.bankapp
+version: 2.4.1
+build: 2026-12-18
+sha256-of-apk: illustrative-placeholder
+min-os: 10
+changes: faster transfer screen; security fixes

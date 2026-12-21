@@ -1,0 +1,6 @@
+{
+  "note": "Odd candidates a key generator might draw (small for illustration). Includes Carmichael numbers 561, 1105, 8911 and the base-2 pseudoprime 2047.",
+  "seed": 82,
+  "rounds": 10,
+  "candidates": [561, 2609, 1105, 2047, 7919, 8911, 7921, 2521]
+}

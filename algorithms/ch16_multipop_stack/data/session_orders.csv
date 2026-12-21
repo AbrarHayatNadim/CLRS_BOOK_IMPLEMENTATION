@@ -1,0 +1,13 @@
+op,order,ticker,k
+push,O1,MAYBANK,
+push,O2,CIMB,
+push,O3,TENAGA,
+push,O4,PCHEM,
+multipop,,,3
+push,O5,AXIATA,
+push,O6,IHH,
+pop,,,
+push,O7,GENTING,
+push,O8,MAXIS,
+multipop,,,10
+push,O9,SIME,

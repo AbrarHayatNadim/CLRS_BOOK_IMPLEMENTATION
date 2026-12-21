@@ -1,0 +1,100 @@
+{
+  "id": 83,
+  "slug": "naive_string_matching",
+  "name": "Naive string matching",
+  "chapter": 32,
+  "section": "32.1",
+  "paradigm": "brute force",
+  "java_class": "NaiveStringMatcher",
+  "problem_title": "Screening payments for a scam keyword",
+  "hook": "Try every alignment: the simplest matcher, and the baseline every faster one is measured against",
+  "problem": "Before a card payment is released, the bank screens its description for a scam keyword such as <b>GIFT</b> (gift-card scams are a common fraud typology). Six descriptions arrive in a batch; each one must be checked for <b>every</b> place the keyword occurs.",
+  "problem_points": [
+    [
+      "Goal",
+      "Report every shift where the keyword occurs in each transaction description."
+    ],
+    [
+      "Why naive",
+      "Descriptions are short (under 20 characters), so trying every shift is fast and needs no preprocessing."
+    ],
+    [
+      "Catch",
+      "Substring matching also flags harmless words (GIFTSHOP), so hits go to a human reviewer."
+    ]
+  ],
+  "data_note": "data/keyword.txt and data/transactions.csv (illustrative descriptions, no real customers)",
+  "idea_title": "Line the pattern up at every shift and compare",
+  "idea": [
+    [
+      "Align",
+      "Place the keyword under the text at shift s = 0, 1, …, n − m."
+    ],
+    [
+      "Compare",
+      "Check characters left to right; stop at the first mismatch."
+    ],
+    [
+      "Report",
+      "If all m characters agree, report shift s."
+    ],
+    [
+      "Slide",
+      "Move the keyword one place right and repeat, never reusing what was learned."
+    ]
+  ],
+  "complexity": {
+    "Preprocessing": "none",
+    "Worst case": "Θ((n − m + 1)m)",
+    "Typical text": "close to Θ(n) when mismatches come early",
+    "Extra space": "Θ(1)",
+    "notes": "Worst case is T = aⁿ, P = aᵐ⁻¹b: every shift compares all m characters. KMP and finite automata avoid this by reusing matched characters."
+  },
+  "uses": [
+    "Find-in-page and editor search over short texts, where building tables would cost more than it saves",
+    "Keyword and watch-list screening of short payment descriptions",
+    "The correctness baseline used to test faster matchers (KMP, Rabin-Karp, Boyer-Moore)"
+  ],
+  "result": "Keyword GIFT: <b>3 of 6 transactions flagged</b> (TXN02 at shift 7, TXN04 at shifts 6 and 11, TXN05 at shift 5), <b>4 matches with 87 character comparisons</b>.",
+  "python_snippet": "for s in range(n - m + 1):          # every shift\n    k = 0\n    while k < m and T[s + k] == P[k]:\n        k += 1                      # next character\n    if k == m:\n        shifts.append(s)            # P occurs at shift s",
+  "java_snippet": "for (int s = 0; s <= n - m; s++) {\n    int k = 0;\n    while (k < m && t.charAt(s + k) == p.charAt(k))\n        k++;                         // next character\n    if (k == m) shifts.add(s);       // P occurs at shift s\n}",
+  "run_python": "python naive_string_matching.py",
+  "run_java": "javac NaiveStringMatcher.java && java NaiveStringMatcher ../data",
+  "takeaway_title": "When the naive matcher is enough",
+  "takeaways": [
+    [
+      "Short texts",
+      "For a 20-character description the Θ(nm) bound is a few dozen comparisons."
+    ],
+    [
+      "No preprocessing",
+      "Nothing to build or store; works for any alphabet and one-off patterns."
+    ],
+    [
+      "Wasted work",
+      "It forgets matched characters at each shift; that waste is what KMP and automata remove."
+    ]
+  ],
+  "interview": [
+    [
+      "What is the worst case and which input causes it?",
+      "Θ((n − m + 1)m), e.g. T = aaaa…a and P = aa…ab: every shift matches m − 1 characters before failing."
+    ],
+    [
+      "Why can it be fast in practice?",
+      "On natural text most shifts fail at the first or second character, so the expected cost is close to linear."
+    ],
+    [
+      "Does it find overlapping matches?",
+      "Yes: every shift is tested independently, so in AAAA the pattern AA is found at 0, 1 and 2."
+    ],
+    [
+      "What information does it throw away?",
+      "After matching q characters it knows T[s..s+q−1] = P[0..q−1], but restarts from scratch at s + 1. The prefix function of KMP keeps exactly that information."
+    ],
+    [
+      "How would you screen for many keywords at once?",
+      "Use Rabin-Karp with a hash set of keyword fingerprints, or an Aho-Corasick automaton, instead of one pass per keyword."
+    ]
+  ]
+}

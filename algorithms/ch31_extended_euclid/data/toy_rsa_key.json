@@ -1,0 +1,6 @@
+{
+  "note": "Classic textbook-size RSA key, far too small to be secure; for illustration only.",
+  "p": 61,
+  "q": 53,
+  "e": 17
+}

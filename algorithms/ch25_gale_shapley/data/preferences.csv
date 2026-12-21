@@ -1,0 +1,11 @@
+side,name,ranking
+resident,Amira,HPP HSA HKL HUSM HQE
+resident,Ben,HUSM HSA HPP HQE HKL
+resident,Chong,HQE HUSM HPP HKL HSA
+resident,Dinesh,HQE HSA HKL HUSM HPP
+resident,Eliza,HUSM HQE HPP HSA HKL
+hospital,HKL,Ben Eliza Amira Chong Dinesh
+hospital,HPP,Eliza Chong Amira Dinesh Ben
+hospital,HSA,Chong Ben Amira Eliza Dinesh
+hospital,HQE,Dinesh Ben Eliza Chong Amira
+hospital,HUSM,Amira Eliza Chong Dinesh Ben

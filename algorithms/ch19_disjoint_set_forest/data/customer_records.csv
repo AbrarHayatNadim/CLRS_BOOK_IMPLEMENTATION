@@ -1,0 +1,10 @@
+record,source,email,phone
+R1,branch,nadia.h@mail.example,012-5550101
+R2,mobile app,nadia.h@mail.example,012-5550199
+R3,credit card,n.hassan@work.example,017-5550303
+R4,insurance,nadia.hassan@mail.example,017-5550303
+R5,mobile app,nadia.hassan@mail.example,012-5550199
+R6,branch,ravi.k@mail.example,019-5550606
+R7,credit card,nadia.hassan@mail.example,013-5550777
+R8,insurance,ravi.k@mail.example,019-5550888
+R9,branch,mei.tan@mail.example,016-5550909

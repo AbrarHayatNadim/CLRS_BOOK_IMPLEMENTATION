@@ -1,0 +1,15 @@
+op,account,branch
+insert,5021,Kuala Lumpur
+insert,3170,Penang
+insert,8840,Johor Bahru
+insert,1265,Ipoh
+insert,6410,Kuching
+insert,4588,Kota Kinabalu
+insert,9902,Melaka
+insert,2733,Shah Alam
+insert,7305,Seremban
+insert,5590,Kuantan
+insert,3871,Alor Setar
+insert,6999,Putrajaya
+search,5590,
+search,4000,

@@ -1,0 +1,3 @@
+# Event codes: F = failed login, S = successful login, L = logout
+alphabet=FSL
+pattern=FFFS

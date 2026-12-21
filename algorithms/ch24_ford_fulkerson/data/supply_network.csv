@@ -1,0 +1,10 @@
+from,to,capacity
+PEN,IPH,12
+IPH,KUA,4
+PEN,KUA,8
+IPH,KL,7
+KUA,JB,6
+KL,SER,6
+KL,JB,3
+SER,JB,9
+KUA,SER,3

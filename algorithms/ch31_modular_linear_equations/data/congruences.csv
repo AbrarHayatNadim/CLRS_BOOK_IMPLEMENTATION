@@ -1,0 +1,5 @@
+case,question,a,b,n
+Fee audit A,14-sen fee per transaction; fee total ends in .30: transaction count mod 100?,14,30,100
+Renewal month,Renews every 8 months from January; which renewals fall in September?,8,8,12
+Fee audit B,12-sen fee per transaction; fee total ends in .50: transaction count mod 100?,12,50,100
+Weekday,Instalment every 30 days from a Monday; which ones fall on a Saturday?,30,5,7

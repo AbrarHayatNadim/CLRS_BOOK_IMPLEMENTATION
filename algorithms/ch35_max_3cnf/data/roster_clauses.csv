@@ -1,0 +1,11 @@
+clause,lit1,lit2,lit3,rule
+C1,N1,N2,N3,Ward A needs N1 or N2 or N3
+C2,N4,N5,N6,Ward B needs N4 or N5 or N6
+C3,!N1,!N2,!N3,Ward A budget: not all of N1 N2 N3
+C4,!N4,!N5,!N6,Ward B budget: not all of N4 N5 N6
+C5,N1,N4,!N6,Junior N6 needs senior N1 or N4
+C6,!N2,N3,N5,N2 needs a buddy: N3 or N5
+C7,!N1,!N5,N6,N1 with N5 needs N6 to drive
+C8,N2,!N4,N6,Trainee N4 needs N2 or N6
+C9,!N3,!N6,N4,N3 with N6 needs N4 to supervise
+C10,!N1,N3,N5,N1 needs N3 or N5 on the ward

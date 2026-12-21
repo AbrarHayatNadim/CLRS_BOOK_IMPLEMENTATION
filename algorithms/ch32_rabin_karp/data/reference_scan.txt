@@ -1,0 +1,5 @@
+# Anti-mule screening: digit stream of a transfer reference, and the blacklisted fragment
+pattern=45321
+text=468655864532190632
+radix=10
+modulus=13

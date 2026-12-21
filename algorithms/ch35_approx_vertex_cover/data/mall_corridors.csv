@@ -1,0 +1,11 @@
+from,to,corridor
+ATR,ENT,Main entrance hall
+ATR,FDC,Escalator walk to food court
+ATR,CIN,Cinema promenade
+ATR,ATM,Banking corridor
+FDC,WC,Food court service lane
+FDC,LOD,Kitchen supply passage
+CIN,WC,Cinema exit passage
+PRK,ENT,Car park walkway
+PRK,ATM,Car park lift lobby
+ATM,LOD,Back-of-house link

@@ -1,0 +1,3 @@
+# Illustrative DNA read fragment and a motif to look up with the suffix array
+read=ACGTTGCACGTA
+motif=CG
