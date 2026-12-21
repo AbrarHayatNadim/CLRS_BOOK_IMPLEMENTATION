@@ -34,7 +34,7 @@ def main():
     run(f"{sys.executable} catalog/build_catalog.py")
     run(f"{sys.executable} engine/build_hub.py --site {SITE}")
     if a.push:
-        sync = "git fetch -q --depth=50 origin main && git rebase -q origin/main && git -c push.negotiate=true push"
+        sync = "git fetch -q --depth=50 origin main && git rebase -q FETCH_HEAD && git -c push.negotiate=true push"
         run(f'git add -A && git commit -qm "{a.push}" && {sync}')
         run(f'git add -A && git commit -qm "CLRS: {a.push}" && {sync}', cwd=SITE)
 
