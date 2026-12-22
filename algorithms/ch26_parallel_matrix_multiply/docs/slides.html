@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parallel matrix multiplication: Multi-core portfolio risk: covariance × weights | Abrar Hayat Nadim</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#16202e; --soft:#4a5668; --mute:#8a94a6; --line:#e3e7ee; --accent:#1f5f8b; --deep:#0f3550; --wash:#e8f1f8; --orange:#f47230; --green:#2f6b4f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b1520; font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); }
+  .stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  body.notes-on .stage { bottom: 28vh; }
+  .slide { display: none; width: min(100vw, calc((100vh - var(--nh, 0px)) * 16 / 9)); aspect-ratio: 16 / 9; background: #fff;
+           position: relative; overflow: hidden; container-type: inline-size; padding: 3.6cqw 4.6cqw 4.4cqw; }
+  body.notes-on .slide { width: min(100vw, calc(72vh * 16 / 9)); }
+  .slide.on { display: flex; flex-direction: column; }
+  /* header band */
+  .top { display: flex; align-items: center; gap: 1.2cqw; margin-bottom: 1.4cqw; }
+  .tag { font-size: 1.25cqw; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #fff; background: var(--accent);
+         padding: .45cqw 1.1cqw; border-radius: 999px; }
+  .tag.o { background: var(--orange); } .tag.g { background: var(--green); } .tag.m { background: var(--mute); }
+  .dots { margin-left: auto; display: flex; gap: .5cqw; }
+  .dots i { width: .7cqw; height: .7cqw; border-radius: 50%; background: var(--line); }
+  .dots i.on { background: var(--accent); }
+  h1 { font-size: 4.3cqw; line-height: 1.08; margin: 0; letter-spacing: -0.02em; font-weight: 800; }
+  h2 { font-size: 3.1cqw; line-height: 1.12; margin: 0 0 1.6cqw; letter-spacing: -0.015em; font-weight: 800; }
+  h2 em { font-style: normal; color: var(--orange); }
+  p, li { font-size: 1.75cqw; line-height: 1.45; color: var(--soft); margin: 0 0 .9cqw; }
+  b { color: var(--ink); }
+  .body { flex: 1; min-height: 0; display: flex; gap: 2.6cqw; }
+  .col { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+  .w60 { flex: 1.55; } .w40 { flex: 1; }
+  figure { margin: 0; display: flex; flex-direction: column; min-height: 0; flex: 1; justify-content: center; }
+  figure img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+  figcaption { font-size: 1.2cqw; color: var(--mute); margin-top: .6cqw; border-left: .25cqw solid var(--line); padding-left: .8cqw; }
+  .foot { position: absolute; left: 4.6cqw; right: 4.6cqw; bottom: 1.6cqw; display: flex; justify-content: space-between; font-size: 1.05cqw; color: var(--mute); }
+  /* callouts */
+  .call { display: flex; gap: 1cqw; align-items: flex-start; margin-bottom: 1.3cqw; }
+  .call .n { flex: 0 0 auto; width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800;
+             font-size: 1.3cqw; display: flex; align-items: center; justify-content: center; }
+  .call.o .n { background: var(--orange); }
+  .call p { margin: 0; }
+  .big { font-size: 7cqw; font-weight: 900; line-height: .95; color: var(--accent); letter-spacing: -0.03em; }
+  .big.o { color: var(--orange); }
+  .q { border-left: .45cqw solid var(--orange); background: #fff6f0; padding: 1.3cqw 1.6cqw; border-radius: 0 1cqw 1cqw 0;
+       font-size: 2.2cqw; line-height: 1.35; color: var(--ink); font-weight: 600; }
+  /* title slide */
+  .title { background: radial-gradient(circle at 85% 20%, #2a7ab3 0%, var(--accent) 35%, var(--deep) 100%); color: #fff; justify-content: center; }
+  .title h1 { color: #fff; font-size: 3.8cqw; max-width: 78%; }
+  .title .kick { font-size: 1.4cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9ccbf0; margin-bottom: 1.6cqw; }
+  .title .sub { font-size: 2.3cqw; color: #ffd9c4; font-weight: 700; margin: 2cqw 0 .6cqw; }
+  .title .who { font-size: 1.6cqw; color: #d6e6f3; margin: 0; }
+  .title .foot { color: #9ccbf0; }
+  .title .deco { position: absolute; right: 4cqw; bottom: 6cqw; display: grid; grid-template-columns: repeat(10, 1.3cqw); gap: .45cqw; opacity: .9; }
+  .title .deco i { width: 1.3cqw; height: 1.3cqw; border-radius: .25cqw; background: rgba(255,255,255,.22); }
+  .title .deco i.f { background: var(--orange); }
+  /* tables & cards */
+  table { border-collapse: collapse; width: 100%; font-size: 1.95cqw; margin-top: 1cqw; }
+  th, td { text-align: left; padding: 1.35cqw 1cqw; border-bottom: .1cqw solid var(--line); vertical-align: top; }
+  th { font-size: 1.25cqw; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); }
+  td.old { color: var(--mute); } td.arr { color: var(--orange); font-weight: 800; width: 3cqw; text-align: center; } td.new { color: var(--ink); font-weight: 600; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.8cqw; flex: 1; align-content: center; }
+  .card { border: .12cqw solid var(--line); border-radius: 1.2cqw; padding: 1.8cqw; border-top: .5cqw solid var(--mute); }
+  .card h3 { font-size: 2.2cqw; margin: 0 0 .8cqw; }
+  .card p { font-size: 1.8cqw; margin: 0; }
+  .flow { display: flex; align-items: center; gap: 1cqw; margin-top: 2.2cqw; }
+  .flow .st { flex: 1; text-align: center; border-radius: 1cqw; padding: 1.3cqw .8cqw; background: var(--wash); border: .12cqw solid var(--accent); }
+  .flow .st b { display: block; font-size: 1.8cqw; }
+  .flow .st span { font-size: 1.25cqw; color: var(--soft); }
+  .flow .st.now { background: var(--accent); } .flow .st.now b, .flow .st.now span { color: #fff; }
+  .flow .ar { color: var(--accent); font-size: 2.4cqw; font-weight: 800; }
+  .stat-row { display: flex; gap: 1.6cqw; margin-top: 1.6cqw; }
+  .stat { flex: 1; background: var(--wash); border-radius: 1cqw; padding: 1.2cqw 1.4cqw; }
+  .stat b { display: block; font-size: 3.2cqw; color: var(--accent); line-height: 1; }
+  .stat span { font-size: 1.25cqw; color: var(--soft); }
+  /* notes + controls */
+  .notes { display: none; position: fixed; left: 0; right: 0; bottom: 0; height: 28vh; background: #111c28; color: #dfe8f1; padding: 14px 22px;
+           overflow: auto; font-size: 17px; line-height: 1.55; border-top: 3px solid var(--orange); }
+  body.notes-on .notes { display: block; }
+  .notes .meta { color: #ffb38a; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; display: flex; gap: 16px; }
+  .ctrl { position: fixed; top: 10px; right: 12px; display: flex; gap: 6px; z-index: 5; }
+  .ctrl button { background: rgba(255,255,255,.14); color: #fff; border: 0; border-radius: 6px; padding: 6px 11px; font: 600 13px Inter, sans-serif; cursor: pointer; }
+  .ctrl button:hover { background: rgba(255,255,255,.26); }
+  .bar { position: fixed; left: 0; top: 0; height: 3px; background: var(--orange); transition: width .2s; z-index: 6; }
+  @media print {
+    @page { size: 13.333in 7.5in; margin: 0; }
+    html, body { background: #fff; height: auto; }
+    .stage { position: static; display: block; }
+    .slide { display: flex !important; flex-direction: column; width: 13.333in; height: 7.5in; aspect-ratio: auto; break-after: page; }
+    .ctrl, .notes, .bar { display: none !important; }
+  }
+  pre { background: #0f1b28; color: #e6edf3; border-radius: 1cqw; padding: 1.2cqw 1.4cqw; font: 1.22cqw/1.5 "JetBrains Mono", Consolas, monospace; margin: 0; overflow: hidden; white-space: pre; }
+  pre .c { color: #7f8ea3; } pre .k { color: #ffb38a; }
+  .lang { font-size: 1.2cqw; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5cqw; }
+  .slide img { border: 1px solid #e3e7ee; border-radius: .8cqw; }
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="ctrl"><button id="bn" title="Speaker notes (N)">Notes</button><button id="bt" title="Timer (T)">0:00</button><button id="bp" aria-label="Previous">&larr;</button><button id="bx" aria-label="Next">&rarr;</button></div>
+<div class="stage">
+
+<section class="slide title on" data-sec="15" data-notes="Parallel matrix multiplication, from section 26.2 of CLRS, applied to a real problem: Multi-core portfolio risk: covariance × weights.">
+  <div class="kick">CLRS 4th ed. &middot; Section 26.2 &middot; parallel (parallel loops, fork-join divide-and-conquer)</div>
+  <h1>Parallel matrix multiplication: Multi-core portfolio risk: covariance × weights</h1>
+  <div class="sub">Same Θ(n³) work, but recursion cuts the span from Θ(n) to Θ(lg² n)</div>
+  <p class="who">Abrar Hayat Nadim &middot; Python and Java implementations with tests and an animated video</p>
+  <div class="foot"><span>github.com/AbrarHayatNadim/CLRS_BOOK_IMPLEMENTATION</span><span>abrarhayatnadim.github.io/research/clrs</span></div>
+</section>
+<section class="slide" data-sec="20" data-notes="A risk engine multiplies an asset covariance matrix Σ by a matrix W whose columns are model portfolios; each portfolio&#x27;s variance is then wᵀ(Σw). Compare the two CLRS parallel algorithms on the 4 × 4 case, and predict which one scales better on many cores for the large matrices used in production.">
+  <div class="top"><span class="tag">The problem</span><div class="dots"></div></div>
+  <h2>Multi-core portfolio risk: covariance × weights</h2>
+  <div class="body"><div class="col w60"><figure><img src="img/still_1_c.png" alt="The input"><figcaption>Figure 1. A risk engine needs each model portfolio's variance wᵀΣw. The heavy step is the matrix product <b>C = Σ·W</b>: covariance of 4 asset classes times the weights of 4 portfolios.</figcaption></figure></div>
+  <div class="col w40"><div class="cards" style="grid-template-columns:1fr;gap:1.2cqw"><div class="card" style="border-top-color:#1f5f8b"><h3>Goal</h3><p>Compute C = Σ·W, then each portfolio's variance and volatility.</p></div><div class="card" style="border-top-color:#f47230"><h3>Two algorithms</h3><p>P-MATRIX-MULTIPLY (parallel loops) and P-MATRIX-MULTIPLY-RECURSIVE (spawn 8 half-size products).</p></div><div class="card" style="border-top-color:#2f6b4f"><h3>Measure</h3><p>Exact work and span under a unit-cost model: scalar op = 1, a parallel for over m iterations adds ⌈lg m⌉ span.</p></div></div></div></div>
+  <div class="foot"><span>Data: data/portfolio_risk.json (illustrative covariances in %² and weights in %; not investment advice)</span><span>2</span></div>
+</section>
+<section class="slide" data-sec="20" data-notes="Parallel loops: All n² cells c_ij are independent: parallel for over i and j; each runs its k-loop serially.. Divide: Split each matrix into four n/2 × n/2 blocks.. Spawn 8: Compute 4 block products into C and 4 into a temporary D, all in parallel, then sync.. Add: A parallel for adds D into C: span Θ(lg n) per level, Θ(lg² n) in total..">
+  <div class="top"><span class="tag">The idea</span><div class="dots"></div></div>
+  <h2>Parallelise the independent cells, or divide the matrices</h2>
+  <div class="flow" style="margin-top:.5cqw"><div class="st"><b>Parallel loops</b><span>All n² cells c_ij are independent: parallel for over i and j; each runs its k-loop serially.</span></div><div class="ar">&rarr;</div><div class="st"><b>Divide</b><span>Split each matrix into four n/2 × n/2 blocks.</span></div><div class="ar">&rarr;</div><div class="st"><b>Spawn 8</b><span>Compute 4 block products into C and 4 into a temporary D, all in parallel, then sync.</span></div><div class="ar">&rarr;</div><div class="st now"><b>Add</b><span>A parallel for adds D into C: span Θ(lg n) per level, Θ(lg² n) in total.</span></div></div>
+  <div class="body" style="margin-top:1.8cqw"><div class="col"><pre>def p_matrix_multiply(A, B, C):
+    rows = []
+    for i in range(n):                  # parallel for
+        cells = []
+        for j in range(n):              # parallel for
+            for k in range(n):          # serial
+                C[i][j] += A[i][k] * B[k][j]
+            cells.append((n, n))        # (work, span)
+        rows.append(par_for(cells))
+    return par_for(rows)</pre></div></div>
+  <div class="foot"><span>python/parallel_matrix_multiply.py follows the CLRS procedure</span><span>3</span></div>
+</section>
+<section class="slide" data-sec="25" data-notes="Step 2: every cell adds σ_i2·w_2j. The k-loop cannot be parallel: all 4 steps write the same cell. All 8 half-size products run in parallel (each recursively the same way). The left blocks of Σ with the top blocks of W go into C; the others go into a temporary D, so no two products write the same cell.">
+  <div class="top"><span class="tag o">Step by step</span><div class="dots"></div></div>
+  <h2>Watching it run on the real data</h2>
+  <div class="body"><div class="col"><figure><img src="img/still_2_c.png" alt="Step 2"><figcaption>Figure 2. Step 2: every cell adds σ_i2·w_2j. The k-loop cannot be parallel: all 4 steps write the same cell.</figcaption></figure></div><div class="col"><figure><img src="img/still_3_c.png" alt="Step 3"><figcaption>Figure 3. All <b>8 half-size products run in parallel</b> (each recursively the same way). The left blocks of Σ with the top blocks of W go into C; the others go into a temporary D, so no two products write the same cell.</figcaption></figure></div></div>
+  <div class="foot"><span>Full animation: video/animation.html</span><span>4</span></div>
+</section>
+<section class="slide" data-sec="20" data-notes="Σ·W gives portfolio volatilities Cautious 5.47%, Balanced 8.45%, Growth 12.52%, Equal 8.85%. For n = 4: loops work 79, span 8; recursive work 301, span 23. From n = 256 the recursive span is smaller (185 vs 272), and at n = 4096 it is 373 vs 4120.">
+  <div class="top"><span class="tag g">Analysis</span><div class="dots"></div></div>
+  <h2>Cost: Θ(n³)</h2>
+  <div class="body"><div class="col"><table><tr><th>Measure</th><th>Value</th></tr><tr><td>Work (both)</td><td class='new'>Θ(n³)</td></tr><tr><td>Span, parallel loops</td><td class='new'>Θ(n)</td></tr><tr><td>Span, recursive</td><td class='new'>Θ(lg² n)</td></tr><tr><td>Parallelism</td><td class='new'>Θ(n²) vs Θ(n³ / lg² n)</td></tr></table>
+  <p style="margin-top:1cqw;font-size:1.4cqw">Exact under the model: loops T1 = n³ + n² − 1, Tinf = n + 2⌈lg n⌉; recursive T1 = (40n³ − 28n² − 5)/7, Tinf = 1 + 2L(L+1) + 5L with L = lg n. The recursive version uses Θ(n²) extra space for D.</p></div>
+  <div class="col"><div class="q" style="font-size:1.8cqw">Σ·W gives portfolio volatilities Cautious <b>5.47%</b>, Balanced 8.45%, Growth <b>12.52%</b>, Equal 8.85%. For n = 4: loops work 79, span 8; recursive work 301, span 23. From n = 256 the recursive span is smaller (185 vs 272), and at n = 4096 it is 373 vs 4120.</div></div></div>
+  <div class="foot"><span>Result printed by both implementations</span><span>5</span></div>
+</section>
+<section class="slide" data-sec="20" data-notes="The same algorithm in Python and Java, each with its own tests.">
+  <div class="top"><span class="tag">Code</span><div class="dots"></div></div>
+  <h2>Python and Java, same algorithm, same answer</h2>
+  <div class="body"><div class="col"><div class="lang">Python</div><pre>def p_matrix_multiply(A, B, C):
+    rows = []
+    for i in range(n):                  # parallel for
+        cells = []
+        for j in range(n):              # parallel for
+            for k in range(n):          # serial
+                C[i][j] += A[i][k] * B[k][j]
+            cells.append((n, n))        # (work, span)
+        rows.append(par_for(cells))
+    return par_for(rows)</pre></div>
+  <div class="col"><div class="lang">Java</div><pre>long[][] d = new long[n][n];          // temporary D
+for (int t = 0; t &lt; 2; t++)             // spawn 8 products
+  for (int i = 0; i &lt; 2; i++)
+    for (int j = 0; j &lt; 2; j++)
+      rec(a, b, t == 0 ? c : d, h, ...);  // C += A_i1 B_1j, D += A_i2 B_2j
+// sync, then parallel for: C += D
+for (int i = 0; i &lt; n; i++)
+  for (int j = 0; j &lt; n; j++) c[cr + i][cc + j] += d[i][j];</pre></div></div>
+  <div class="foot"><span>python/ and java/ folders, with tests</span><span>6</span></div>
+</section>
+<section class="slide" data-sec="20" data-notes="Same work. Both algorithms do Θ(n³) work, like the serial triple loop. Different span. The serial k-loop leaves Θ(n) span; recursion over blocks leaves Θ(lg² n). Constants matter. On small matrices the loops win (span 8 vs 23 at n = 4); the recursive version wins from n = 256 under this model.">
+  <div class="top"><span class="tag">Takeaways</span><div class="dots"></div></div>
+  <h2>Span decides how far it scales</h2>
+  <div class="cards" style="grid-template-columns:repeat(3,1fr)"><div class="card" style="border-top-color:#1f5f8b"><h3>Same work</h3><p>Both algorithms do Θ(n³) work, like the serial triple loop.</p></div><div class="card" style="border-top-color:#f47230"><h3>Different span</h3><p>The serial k-loop leaves Θ(n) span; recursion over blocks leaves Θ(lg² n).</p></div><div class="card" style="border-top-color:#2f6b4f"><h3>Constants matter</h3><p>On small matrices the loops win (span 8 vs 23 at n = 4); the recursive version wins from n = 256 under this model.</p></div></div>
+  <p><b>Used in:</b> Covariance and factor-model calculations in portfolio risk engines (e.g. variance wᵀΣw for many portfolios); Blocked, multithreaded matrix multiply in BLAS libraries (OpenBLAS, Intel MKL) behind NumPy and MATLAB; Dense layers of neural networks, which are batches of matrix multiplications on many cores.</p>
+  <div class="foot"><span>Abrar Hayat Nadim &middot; abrarnadim247@gmail.com</span><span>7</span></div>
+</section>
+</div>
+<div class="notes" id="notes"><div class="meta"><span id="nm"></span><span>Script total: about 3 minutes</span></div><div id="nt"></div></div>
+<script>
+(function () {
+  var s = Array.prototype.slice.call(document.querySelectorAll(".slide")), i = 0, t0 = null, timer = null;
+  var main = s.length;
+  s.forEach(function (el) {
+    var d = el.querySelector(".dots"); if (!d) return;
+    for (var k = 1; k < main; k++) { var dot = document.createElement("i"); if (k === s.indexOf(el)) dot.className = "on"; d.appendChild(dot); }
+  });
+  function show(n) {
+    s[i].classList.remove("on"); i = Math.max(0, Math.min(s.length - 1, n)); s[i].classList.add("on");
+    document.getElementById("bar").style.width = (100 * i / (s.length - 1)) + "%";
+    document.getElementById("nt").textContent = s[i].getAttribute("data-notes") || "";
+    document.getElementById("nm").textContent = "Slide " + (i + 1) + " of " + s.length + " \u00b7 about " + (s[i].getAttribute("data-sec") || "?") + " s";
+    try { history.replaceState(null, "", "#" + (i + 1)); } catch (e) {}
+  }
+  function notes() { document.body.classList.toggle("notes-on"); }
+  function tick() { var x = Math.floor((Date.now() - t0) / 1000); document.getElementById("bt").textContent = Math.floor(x / 60) + ":" + ("0" + x % 60).slice(-2); }
+  function timerToggle() { if (timer) { clearInterval(timer); timer = null; } else { t0 = Date.now(); tick(); timer = setInterval(tick, 500); } }
+  document.getElementById("bp").onclick = function () { show(i - 1); };
+  document.getElementById("bx").onclick = function () { show(i + 1); };
+  document.getElementById("bn").onclick = notes;
+  document.getElementById("bt").onclick = timerToggle;
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); show(i + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+    else if (e.key === "n" || e.key === "N") notes();
+    else if (e.key === "t" || e.key === "T") timerToggle();
+    else if (e.key === "Home") show(0); else if (e.key === "End") show(s.length - 1);
+  });
+  document.querySelector(".stage").addEventListener("click", function (e) { if (e.target.closest("a")) return; show(e.clientX > innerWidth / 2 ? i + 1 : i - 1); });
+  var h = parseInt((location.hash || "").slice(1), 10); show(h ? h - 1 : 0);
+})();
+</script>
+</body>
+</html>
