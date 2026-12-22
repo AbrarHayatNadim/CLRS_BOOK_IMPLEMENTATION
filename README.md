@@ -105,6 +105,12 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 | [Finite-automaton string matching](algorithms/ch32_finite_automaton) (§32.3) | Detecting a brute-force login signature | [Python](algorithms/ch32_finite_automaton/python/finite_automaton.py) · [Java](algorithms/ch32_finite_automaton/java/FiniteAutomatonMatcher.java) | [MP4](algorithms/ch32_finite_automaton/video/finite_automaton.mp4) |
 | [Knuth-Morris-Pratt matching](algorithms/ch32_kmp) (§32.4) | Detecting a flapping network link | [Python](algorithms/ch32_kmp/python/kmp.py) · [Java](algorithms/ch32_kmp/java/KMP.java) | [MP4](algorithms/ch32_kmp/video/kmp.mp4) |
 | [Suffix array and LCP array](algorithms/ch32_suffix_array) (§32.5) | Finding the longest repeated motif in a DNA read | [Python](algorithms/ch32_suffix_array/python/suffix_array.py) · [Java](algorithms/ch32_suffix_array/java/SuffixArray.java) | [MP4](algorithms/ch32_suffix_array/video/suffix_array.mp4) |
+| [Approximate vertex cover](algorithms/ch35_approx_vertex_cover) (§35.1) | Placing security cameras in a mall | [Python](algorithms/ch35_approx_vertex_cover/python/approx_vertex_cover.py) · [Java](algorithms/ch35_approx_vertex_cover/java/ApproxVertexCover.java) | [MP4](algorithms/ch35_approx_vertex_cover/video/approx_vertex_cover.mp4) |
+| [Approximate TSP tour (metric)](algorithms/ch35_approx_tsp) (§35.2.1) | A delivery van's round trip | [Python](algorithms/ch35_approx_tsp/python/approx_tsp.py) · [Java](algorithms/ch35_approx_tsp/java/ApproxTsp.java) | [MP4](algorithms/ch35_approx_tsp/video/approx_tsp.mp4) |
+| [Greedy set cover](algorithms/ch35_greedy_set_cover) (§35.3) | Sourcing parts from the fewest distributors | [Python](algorithms/ch35_greedy_set_cover/python/greedy_set_cover.py) · [Java](algorithms/ch35_greedy_set_cover/java/GreedySetCover.java) | [MP4](algorithms/ch35_greedy_set_cover/video/greedy_set_cover.mp4) |
+| [Randomized MAX-3-CNF satisfiability](algorithms/ch35_max_3cnf) (§35.4) | Satisfying most rostering rules | [Python](algorithms/ch35_max_3cnf/python/max_3cnf.py) · [Java](algorithms/ch35_max_3cnf/java/Max3Cnf.java) | [MP4](algorithms/ch35_max_3cnf/video/max_3cnf.mp4) |
+| [Weighted vertex cover by LP rounding](algorithms/ch35_lp_rounding_vertex_cover) (§35.4) | Cheapest monitoring stations for a pipe network | [Python](algorithms/ch35_lp_rounding_vertex_cover/python/lp_rounding_vertex_cover.py) · [Java](algorithms/ch35_lp_rounding_vertex_cover/java/LpRoundingVertexCover.java) | [MP4](algorithms/ch35_lp_rounding_vertex_cover/video/lp_rounding_vertex_cover.mp4) |
+| [Subset sum: exact and approximation scheme](algorithms/ch35_subset_sum) (§35.5) | Matching a bank deposit to open invoices | [Python](algorithms/ch35_subset_sum/python/subset_sum.py) · [Java](algorithms/ch35_subset_sum/java/SubsetSum.java) | [MP4](algorithms/ch35_subset_sum/video/subset_sum.mp4) |
 <!-- DONE END -->
 
 ## Repository layout
@@ -216,12 +222,12 @@ algorithms/chNN_<name>/
 | 88 | 33 | k-means clustering | machine learning; clustering | Segment bank customers by spending behaviour. | ⏳ | ⏳ | ⏳ |
 | 89 | 33 | Weighted majority (multiplicative weights) | machine learning; online | Combine several analysts' or models' daily market predictions, trusting the accurate ones more. | ⏳ | ⏳ | ⏳ |
 | 90 | 33 | Gradient descent | machine learning; optimisation | Train a credit-risk logistic regression model. | ⏳ | ⏳ | ⏳ |
-| 91 | 35 | Approximate vertex cover | approximation; graphs | Place the fewest security cameras so every corridor is watched (within 2x of optimal). | ⏳ | ⏳ | ⏳ |
-| 92 | 35 | Approximate travelling salesperson (metric) | approximation; graphs | Plan a delivery van's round trip within 2x of the shortest tour. | ⏳ | ⏳ | ⏳ |
-| 93 | 35 | Greedy set cover | approximation; greedy | Choose the fewest suppliers that together stock every required part. | ⏳ | ⏳ | ⏳ |
-| 94 | 35 | Randomized MAX-3-CNF satisfiability | approximation; randomized | Quickly satisfy most scheduling constraints when satisfying all is too hard. | ⏳ | ⏳ | ⏳ |
-| 95 | 35 | Weighted vertex cover by LP rounding | approximation; linear programming | Cheapest set of inspection points covering every pipeline segment. | ⏳ | ⏳ | ⏳ |
-| 96 | 35 | Subset sum (exact and approximation scheme) | approximation; DP | Match a bank deposit to the combination of invoices that adds up to it (payment reconciliation). | ⏳ | ⏳ | ⏳ |
+| 91 | 35 | [Approximate vertex cover](algorithms/ch35_approx_vertex_cover) | approximation; graphs | Place the fewest security cameras so every corridor is watched (within 2x of optimal). | ✅ | ✅ | ✅ |
+| 92 | 35 | [Approximate travelling salesperson (metric)](algorithms/ch35_approx_tsp) | approximation; graphs | Plan a delivery van's round trip within 2x of the shortest tour. | ✅ | ✅ | ✅ |
+| 93 | 35 | [Greedy set cover](algorithms/ch35_greedy_set_cover) | approximation; greedy | Choose the fewest suppliers that together stock every required part. | ✅ | ✅ | ✅ |
+| 94 | 35 | [Randomized MAX-3-CNF satisfiability](algorithms/ch35_max_3cnf) | approximation; randomized | Quickly satisfy most scheduling constraints when satisfying all is too hard. | ✅ | ✅ | ✅ |
+| 95 | 35 | [Weighted vertex cover by LP rounding](algorithms/ch35_lp_rounding_vertex_cover) | approximation; linear programming | Cheapest set of inspection points covering every pipeline segment. | ✅ | ✅ | ✅ |
+| 96 | 35 | [Subset sum (exact and approximation scheme)](algorithms/ch35_subset_sum) | approximation; DP | Match a bank deposit to the combination of invoices that adds up to it (payment reconciliation). | ✅ | ✅ | ✅ |
 <!-- CATALOG END -->
 
 ## Notes
