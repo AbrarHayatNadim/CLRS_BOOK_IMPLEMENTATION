@@ -89,6 +89,11 @@ The full list, with chapters, CLRS procedure names, tags and real-world problems
 | [Modular exponentiation](algorithms/ch31_modular_exponentiation) (§31.6) | Decrypting an RSA message | [Python](algorithms/ch31_modular_exponentiation/python/modular_exponentiation.py) · [Java](algorithms/ch31_modular_exponentiation/java/ModularExponentiation.java) | [MP4](algorithms/ch31_modular_exponentiation/video/modular_exponentiation.mp4) |
 | [RSA public-key cryptosystem](algorithms/ch31_rsa) (§31.7) | Encrypt a payment instruction, sign an app update | [Python](algorithms/ch31_rsa/python/rsa.py) · [Java](algorithms/ch31_rsa/java/RSA.java) | [MP4](algorithms/ch31_rsa/video/rsa.mp4) |
 | [Miller-Rabin primality test](algorithms/ch31_miller_rabin) (§31.8) | Screening candidates for cryptographic keys | [Python](algorithms/ch31_miller_rabin/python/miller_rabin.py) · [Java](algorithms/ch31_miller_rabin/java/MillerRabin.java) | [MP4](algorithms/ch31_miller_rabin/video/miller_rabin.mp4) |
+| [Naive string matching](algorithms/ch32_naive_string_matching) (§32.1) | Screening payments for a scam keyword | [Python](algorithms/ch32_naive_string_matching/python/naive_string_matching.py) · [Java](algorithms/ch32_naive_string_matching/java/NaiveStringMatcher.java) | [MP4](algorithms/ch32_naive_string_matching/video/naive_string_matching.mp4) |
+| [Rabin-Karp matching](algorithms/ch32_rabin_karp) (§32.2) | Spotting a blacklisted account fragment in transfer references | [Python](algorithms/ch32_rabin_karp/python/rabin_karp.py) · [Java](algorithms/ch32_rabin_karp/java/RabinKarp.java) | [MP4](algorithms/ch32_rabin_karp/video/rabin_karp.mp4) |
+| [Finite-automaton string matching](algorithms/ch32_finite_automaton) (§32.3) | Detecting a brute-force login signature | [Python](algorithms/ch32_finite_automaton/python/finite_automaton.py) · [Java](algorithms/ch32_finite_automaton/java/FiniteAutomatonMatcher.java) | [MP4](algorithms/ch32_finite_automaton/video/finite_automaton.mp4) |
+| [Knuth-Morris-Pratt matching](algorithms/ch32_kmp) (§32.4) | Detecting a flapping network link | [Python](algorithms/ch32_kmp/python/kmp.py) · [Java](algorithms/ch32_kmp/java/KMP.java) | [MP4](algorithms/ch32_kmp/video/kmp.mp4) |
+| [Suffix array and LCP array](algorithms/ch32_suffix_array) (§32.5) | Finding the longest repeated motif in a DNA read | [Python](algorithms/ch32_suffix_array/python/suffix_array.py) · [Java](algorithms/ch32_suffix_array/java/SuffixArray.java) | [MP4](algorithms/ch32_suffix_array/video/suffix_array.mp4) |
 <!-- DONE END -->
 
 ## Repository layout
@@ -192,11 +197,11 @@ algorithms/chNN_<name>/
 | 80 | 31 | [Modular exponentiation](algorithms/ch31_modular_exponentiation) | number theory; repeated squaring | The core operation behind HTTPS encryption and digital signatures. | ✅ | ✅ | ✅ |
 | 81 | 31 | [RSA public-key cryptosystem](algorithms/ch31_rsa) | number theory; cryptography | Encrypt and sign messages, e.g. software-update signatures. | ✅ | ✅ | ✅ |
 | 82 | 31 | [Miller-Rabin primality test](algorithms/ch31_miller_rabin) | number theory; randomized | Generate large primes for cryptographic keys. | ✅ | ✅ | ✅ |
-| 83 | 32 | Naive string matching | strings | Find a keyword in a short document. | ⏳ | ⏳ | ⏳ |
-| 84 | 32 | Rabin-Karp | strings; hashing | Plagiarism detection: search for many phrases at once. | ⏳ | ⏳ | ⏳ |
-| 85 | 32 | Finite-automaton matching | strings; automata | Network intrusion detection scanning packet streams for a signature. | ⏳ | ⏳ | ⏳ |
-| 86 | 32 | Knuth-Morris-Pratt | strings | Search logs for an error pattern in one pass without backtracking. | ⏳ | ⏳ | ⏳ |
-| 87 | 32 | Suffix array and LCP array | strings | Full-text search indexes and finding repeated sequences in genomes. | ⏳ | ⏳ | ⏳ |
+| 83 | 32 | [Naive string matching](algorithms/ch32_naive_string_matching) | strings | Find a keyword in a short document. | ✅ | ✅ | ✅ |
+| 84 | 32 | [Rabin-Karp](algorithms/ch32_rabin_karp) | strings; hashing | Plagiarism detection: search for many phrases at once. | ✅ | ✅ | ✅ |
+| 85 | 32 | [Finite-automaton matching](algorithms/ch32_finite_automaton) | strings; automata | Network intrusion detection scanning packet streams for a signature. | ✅ | ✅ | ✅ |
+| 86 | 32 | [Knuth-Morris-Pratt](algorithms/ch32_kmp) | strings | Search logs for an error pattern in one pass without backtracking. | ✅ | ✅ | ✅ |
+| 87 | 32 | [Suffix array and LCP array](algorithms/ch32_suffix_array) | strings | Full-text search indexes and finding repeated sequences in genomes. | ✅ | ✅ | ✅ |
 | 88 | 33 | k-means clustering | machine learning; clustering | Segment bank customers by spending behaviour. | ⏳ | ⏳ | ⏳ |
 | 89 | 33 | Weighted majority (multiplicative weights) | machine learning; online | Combine several analysts' or models' daily market predictions, trusting the accurate ones more. | ⏳ | ⏳ | ⏳ |
 | 90 | 33 | Gradient descent | machine learning; optimisation | Train a credit-risk logistic regression model. | ⏳ | ⏳ | ⏳ |

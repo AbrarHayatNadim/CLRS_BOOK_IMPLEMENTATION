@@ -81,11 +81,11 @@ id,chapter,chapter_title,algorithm,procedures,tags,real_world_problem,python,jav
 80,31,Number-Theoretic Algorithms,Modular exponentiation,MODULAR-EXPONENTIATION,number theory; repeated squaring,The core operation behind HTTPS encryption and digital signatures.,done,done,done,algorithms/ch31_modular_exponentiation
 81,31,Number-Theoretic Algorithms,RSA public-key cryptosystem,"key generation, encryption, decryption",number theory; cryptography,"Encrypt and sign messages, e.g. software-update signatures.",done,done,done,algorithms/ch31_rsa
 82,31,Number-Theoretic Algorithms,Miller-Rabin primality test,"WITNESS, MILLER-RABIN",number theory; randomized,Generate large primes for cryptographic keys.,done,done,done,algorithms/ch31_miller_rabin
-83,32,String Matching,Naive string matching,NAIVE-STRING-MATCHER,strings,Find a keyword in a short document.,planned,planned,planned,
-84,32,String Matching,Rabin-Karp,RABIN-KARP-MATCHER,strings; hashing,Plagiarism detection: search for many phrases at once.,planned,planned,planned,
-85,32,String Matching,Finite-automaton matching,"FINITE-AUTOMATON-MATCHER, COMPUTE-TRANSITION-FUNCTION",strings; automata,Network intrusion detection scanning packet streams for a signature.,planned,planned,planned,
-86,32,String Matching,Knuth-Morris-Pratt,"KMP-MATCHER, COMPUTE-PREFIX-FUNCTION",strings,Search logs for an error pattern in one pass without backtracking.,planned,planned,planned,
-87,32,String Matching,Suffix array and LCP array,"COMPUTE-SUFFIX-ARRAY, COMPUTE-LCP",strings,Full-text search indexes and finding repeated sequences in genomes.,planned,planned,planned,
+83,32,String Matching,Naive string matching,NAIVE-STRING-MATCHER,strings,Find a keyword in a short document.,done,done,done,algorithms/ch32_naive_string_matching
+84,32,String Matching,Rabin-Karp,RABIN-KARP-MATCHER,strings; hashing,Plagiarism detection: search for many phrases at once.,done,done,done,algorithms/ch32_rabin_karp
+85,32,String Matching,Finite-automaton matching,"FINITE-AUTOMATON-MATCHER, COMPUTE-TRANSITION-FUNCTION",strings; automata,Network intrusion detection scanning packet streams for a signature.,done,done,done,algorithms/ch32_finite_automaton
+86,32,String Matching,Knuth-Morris-Pratt,"KMP-MATCHER, COMPUTE-PREFIX-FUNCTION",strings,Search logs for an error pattern in one pass without backtracking.,done,done,done,algorithms/ch32_kmp
+87,32,String Matching,Suffix array and LCP array,"COMPUTE-SUFFIX-ARRAY, COMPUTE-LCP",strings,Full-text search indexes and finding repeated sequences in genomes.,done,done,done,algorithms/ch32_suffix_array
 88,33,Machine-Learning Algorithms,k-means clustering,Lloyd's procedure,machine learning; clustering,Segment bank customers by spending behaviour.,planned,planned,planned,
 89,33,Machine-Learning Algorithms,Weighted majority (multiplicative weights),WEIGHTED-MAJORITY,machine learning; online,"Combine several analysts' or models' daily market predictions, trusting the accurate ones more.",planned,planned,planned,
 90,33,Machine-Learning Algorithms,Gradient descent,GRADIENT-DESCENT (and constrained/stochastic variants),machine learning; optimisation,Train a credit-risk logistic regression model.,planned,planned,planned,
